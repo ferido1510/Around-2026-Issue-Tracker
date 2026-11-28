@@ -134,9 +134,9 @@
       <table class="kinds">
         <thead><tr><th>Kind</th><th>Meaning</th><th>Blocks</th></tr></thead>
         <tbody>
-          <tr class="group"><td colspan="3">Structural: keeps a box red until the blocker is done</td></tr>
+          <tr class="group"><td colspan="3">Structural: a blocker that isn't done yet keeps a box red, or stops it being completed</td></tr>
           <tr><td><span class="chip k-hard">hard</span></td><td>Needs code, types, a route or a file that the blocker creates</td><td>start</td></tr>
-          <tr><td><span class="chip k-soft">soft</span></td><td>Can be built against a fake, stub or placeholder. Only the final wiring or acceptance waits</td><td>finish</td></tr>
+          <tr><td><span class="chip k-soft">soft</span></td><td>Can be built against a fake, stub or placeholder: the box stays startable, and can be completed once the blocker is done</td><td>finish</td></tr>
           <tr><td><span class="chip k-file">file</span></td><td>Touches a file the blocker also changes, so it is sequenced after it to avoid concurrent edits</td><td>start</td></tr>
           <tr><td><span class="chip k-decision">decision</span></td><td>Needs a team decision (DEC-x). The note says whether it blocks start or finish</td><td>start or finish</td></tr>
           <tr class="group"><td colspan="3">Chronological: ignored here (depends on owners and dates)</td></tr>

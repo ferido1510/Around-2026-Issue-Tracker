@@ -123,16 +123,21 @@ const isStranger = () => !!user && !isDemo() && PEOPLE.size > 0 && !PEOPLE.has(n
 function info(id) {
   const s = recOf(id);
   const unmet = incoming.get(id).filter((e) => !isDone(e.from));
+  // An edge that blocks the start (hard, file, decision · start) keeps the box red. One that blocks
+  // the finish (soft, decision · finish) doesn't: you can start against the placeholder, but the
+  // task can only be completed once its blocker is done.
+  const startBlocks = unmet.filter((e) => e.blocks !== "finish");
+  const finishBlocks = unmet.filter((e) => e.blocks === "finish");
   const waiting = outgoing.get(id).filter((e) => !isDone(e.to));
   let status;
   if (s?.status === "done") status = "done";
   else if (s?.status === "deferred") status = "deferred";
   else if (s?.status === "review") status = "review";
   else if (s?.status === "in-progress") status = "progress";
-  else if (unmet.length) status = "blocked";
+  else if (startBlocks.length) status = "blocked";
   else status = "free";
   // The warning sign marks free tasks that other open tasks wait on.
-  return { status, rec: s, unmet, waiting, blocking: status === "free" && waiting.length > 0 };
+  return { status, rec: s, unmet, startBlocks, finishBlocks, waiting, blocking: status === "free" && waiting.length > 0 };
 }
 
 const STATUS_LABEL = { blocked: "Blocked", free: "Free", progress: "In progress", review: "In review", deferred: "Deferred", done: "Done" };
@@ -196,7 +201,7 @@ function renderBoard() {
   for (const btn of document.querySelectorAll(".board .box")) {
     const id = btn.dataset.id;
     const t = PLAN.tasks[id];
-    const { status, rec, unmet, blocking } = info(id);
+    const { status, rec, startBlocks, blocking } = info(id);
     counts[status]++;
     const mine = status === "progress" && isMine(t, rec);
     const needsMe = status === "review" && canApprove(t, rec);
@@ -205,7 +210,7 @@ function renderBoard() {
       (mine ? " mine" : "") +
       (needsMe ? " needs-me" : "") +
       (t.carriedFrom ? " carried" : "") +
-      (status === "progress" && unmet.length ? " stale" : "") +
+      (status === "progress" && startBlocks.length ? " stale" : "") +
       (t.prio === "stretch" ? " stretch" : "");
     if (live && prevStatus.has(id) && prevStatus.get(id) !== status) {
       btn.classList.add("pop");
@@ -448,7 +453,7 @@ function renderTip() {
   const id = tipFor;
   const t = PLAN.tasks[id];
   const row = storyOf.get(id);
-  const { status, rec, unmet } = info(id);
+  const { status, rec, startBlocks, finishBlocks } = info(id);
   const ins = incoming.get(id);
   const outs = outgoing.get(id);
   const meta = [
@@ -492,7 +497,7 @@ function renderTip() {
 
   if (status === "progress") {
     html += `<div class="tip-who">${esc(rec.name)} ${t.assignee ? "started" : "took"} it ${esc(fmtTime(rec.startedAt))}</div>`;
-    if (unmet.length) html += `<div class="tip-who stale">A blocker was reopened after this was taken.</div>`;
+    if (startBlocks.length) html += `<div class="tip-who stale">A blocker was reopened after this was taken.</div>`;
   } else if (status === "deferred") {
     const next = SPRINTS[SPRINTS.findIndex((x) => x.id === sprintId) + 1];
     html += `<div class="tip-who">Deferred by ${esc(rec.name)} ${esc(fmtTime(rec.deferredAt))}. It doesn't count towards this sprint's progress, ` +
@@ -509,6 +514,10 @@ function renderTip() {
         : `Done by ${esc(rec.name)}`} ${esc(fmtTime(rec.doneAt))}</div>`;
   }
 
+  if (finishBlocks.length && ["free", "progress"].includes(status)) {
+    html += `<div class="tip-who">You can start it now, but it can only be completed once ${[...new Set(finishBlocks.map((e) => esc(e.from)))].join(", ")} ${finishBlocks.length === 1 ? "is" : "are"} done.</div>`;
+  }
+
   if (tipPinned) html += actionsHtml(id, status, rec);
   const tip = $("tip");
   tip.innerHTML = html;
@@ -516,15 +525,19 @@ function renderTip() {
   tip.dataset.status = status;
 }
 
+// The tasks a box has to wait for before it can be completed (its soft blockers that aren't done).
+const finishWaits = (id) => [...new Set(info(id).finishBlocks.map((e) => e.from))];
+
 function actionsHtml(id, status, rec) {
   const t = PLAN.tasks[id];
+  const waits = finishWaits(id);
   const b = (act, label, cls = "") => `<button type="button" class="btn ${cls}" data-act="${act}" data-id="${esc(id)}">${label}</button>`;
   let out = "", hint = "";
   if (!live) out = b("signin", "Sign in with Google", "primary");
   else if (!t.assignee) {
     // No assignee: anyone takes it, anyone marks it done. Only the one who took it releases it.
     if (status === "free") out = b("claim", "Start working on it", "primary");
-    else if (status === "progress") out = b("finish", "Mark done", "primary") + (rec.uid === user?.uid ? b("release", "Release") : "");
+    else if (status === "progress") out = (waits.length ? "" : b("finish", "Mark done", "primary")) + (rec.uid === user?.uid ? b("release", "Release") : "");
     else if (status === "done") out = b("reopen", "Reopen");
   } else {
     // Assignee completes, reviewer approves.
@@ -541,7 +554,8 @@ function actionsHtml(id, status, rec) {
     else if (status === "deferred") { if (assignee) out = b("undefer", "Bring it back", "primary"); }
     else if (status === "progress") {
       // With no reviewer there is nobody to approve it: the assignee's word is final.
-      if (assignee) out = (t.reviewer ? b("submit", "Mark complete", "primary") : b("finish", "Mark done", "primary")) + b("release", "Release") + defer;
+      if (assignee) out = (waits.length ? "" : t.reviewer ? b("submit", "Mark complete", "primary") : b("finish", "Mark done", "primary")) + b("release", "Release") + defer;
+      if (assignee && waits.length) hint = `Can't be completed yet: waiting for ${waits.join(", ")}.`;
     }
     else if (status === "review") {
       if (canApprove(t, rec)) out = b("approve", "Approve", "primary") + b("changes", "Request changes");
@@ -617,6 +631,9 @@ async function run(act, id) {
     if (act === "close") return hideTip();
     if (!live || !user) return toast("Sign in first", true);
     if (act === "claim") { await store.claim(sprintId, id, user); toast(`${id} is yours`); }
+    if ((act === "finish" || act === "submit") && finishWaits(id).length) {
+      return toast(`${id} can't be completed yet: waiting for ${finishWaits(id).join(", ")}`, true);
+    }
     if (act === "finish") {
       await store.finish(sprintId, id, user);
       burstAt(id);

@@ -1,0 +1,667 @@
+{
+ "rows": [
+  {
+   "id": "E50",
+   "title": "See the explorers available near me on the map or in a list (story #717)",
+   "prio": "must",
+   "children": [
+    "#720",
+    "#721",
+    "#723",
+    "#725",
+    "#727",
+    "#731",
+    "#732",
+    "#730"
+   ]
+  },
+  {
+   "id": "E51",
+   "title": "Choose when other explorers can see me (story #718)",
+   "prio": "must",
+   "children": [
+    "#728",
+    "#729"
+   ]
+  },
+  {
+   "id": "E16",
+   "title": "Chat with an explorer I found nearby (story #715)",
+   "prio": "must",
+   "children": [
+    "#722",
+    "#724",
+    "#726",
+    "#733",
+    "#734",
+    "#735",
+    "#736",
+    "#737"
+   ]
+  },
+  {
+   "id": "E46",
+   "title": "See my previous quests (story #716)",
+   "prio": "must",
+   "children": [
+    "#739"
+   ]
+  },
+  {
+   "id": "E51+",
+   "title": "Choose when other explorers can see me: stretch",
+   "prio": "stretch",
+   "children": [
+    "#740"
+   ]
+  },
+  {
+   "id": "E52+",
+   "title": "Filter the explorers by walking distance and availability: stretch",
+   "prio": "stretch",
+   "children": [
+    "#741"
+   ]
+  },
+  {
+   "id": "E16+",
+   "title": "Chat with an explorer I found nearby: stretch",
+   "prio": "stretch",
+   "children": [
+    "#738",
+    "#742"
+   ]
+  }
+ ],
+ "tasks": {
+  "#720": {
+   "title": "Figma: Friendship Finder and Explorer history",
+   "kind": "task",
+   "alias": "FF.1",
+   "prio": "must",
+   "size": "est. 3 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#720 (part of #717)",
+   "existing": null,
+   "files": [],
+   "assignee": "Ece",
+   "reviewer": "Ferit",
+   "closedBy": "Ece",
+   "notes": "Closed on GitHub before the sprint started, so the board shows it done."
+  },
+  "#721": {
+   "title": "ExplorerPresence model, PresenceRepository, its fake and the schema",
+   "kind": "task",
+   "alias": "E50.1",
+   "prio": "must",
+   "size": "est. 2 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#721 (part of #717)",
+   "existing": null,
+   "files": [],
+   "assignee": "Yiğit",
+   "reviewer": "Alisher"
+  },
+  "#723": {
+   "title": "Rules for explorer_presence and FirestoreRulesTest",
+   "kind": "task",
+   "alias": "E50.2",
+   "prio": "must",
+   "size": "est. 3 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#723 (part of #717)",
+   "existing": null,
+   "files": [],
+   "assignee": "Yiğit",
+   "reviewer": "Zaynab"
+  },
+  "#725": {
+   "title": "PresenceRepositoryFirestore and emulator tests",
+   "kind": "task",
+   "alias": "E50.3",
+   "prio": "must",
+   "size": "est. 3 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#725 (part of #717)",
+   "existing": null,
+   "files": [],
+   "assignee": "Yiğit",
+   "reviewer": "Alisher"
+  },
+  "#727": {
+   "title": "NearbyExplorersViewModel: available explorers around me, nearest first",
+   "kind": "task",
+   "alias": "E50.4",
+   "prio": "must",
+   "size": "est. 3 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#727 (part of #717)",
+   "existing": null,
+   "files": [],
+   "assignee": "Alisher",
+   "reviewer": "Ferit"
+  },
+  "#731": {
+   "title": "Quests / Explorers switch and explorer pins on the map",
+   "kind": "task",
+   "alias": "E50.5",
+   "prio": "must",
+   "size": "est. 3 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#731 (part of #717)",
+   "existing": null,
+   "files": [],
+   "assignee": "Ferit",
+   "reviewer": "Ece"
+  },
+  "#732": {
+   "title": "Explorers list in the nearby sheet (ExplorerCard)",
+   "kind": "task",
+   "alias": "E50.6",
+   "prio": "must",
+   "size": "est. 2.5 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#732 (part of #717)",
+   "existing": null,
+   "files": [],
+   "assignee": "Ferit",
+   "reviewer": "Ece"
+  },
+  "#730": {
+   "title": "Explorer profile sheet with \"Start chat\"",
+   "kind": "task",
+   "alias": "E50.7",
+   "prio": "must",
+   "size": "est. 2 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#730 (part of #717)",
+   "existing": null,
+   "files": [],
+   "assignee": "Ferit",
+   "reviewer": "Vali"
+  },
+  "#728": {
+   "title": "VisibilityViewModel: show me for 1 h / 2 h / tonight, or hide me",
+   "kind": "task",
+   "alias": "E51.1",
+   "prio": "must",
+   "size": "est. 2.5 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#728 (part of #718)",
+   "existing": null,
+   "files": [],
+   "assignee": "Alisher",
+   "reviewer": "Yiğit"
+  },
+  "#729": {
+   "title": "\"Meet explorers\" card on Profile",
+   "kind": "task",
+   "alias": "E51.2",
+   "prio": "must",
+   "size": "est. 2 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#729 (part of #718)",
+   "existing": null,
+   "files": [],
+   "assignee": "Alisher",
+   "reviewer": "Jiayi"
+  },
+  "#722": {
+   "title": "Chat model, DirectChatRepository, its fake and the schema",
+   "kind": "task",
+   "alias": "E16.1",
+   "prio": "must",
+   "size": "est. 2 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#722 (part of #715)",
+   "existing": null,
+   "files": [],
+   "assignee": "Zaynab",
+   "reviewer": "Ece"
+  },
+  "#724": {
+   "title": "Rules: only the 2 explorers read or write, closes after 24 h",
+   "kind": "task",
+   "alias": "E16.2",
+   "prio": "must",
+   "size": "est. 3 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#724 (part of #715)",
+   "existing": null,
+   "files": [],
+   "assignee": "Zaynab",
+   "reviewer": "Yiğit"
+  },
+  "#726": {
+   "title": "DirectChatRepositoryFirestore and emulator tests",
+   "kind": "task",
+   "alias": "E16.3",
+   "prio": "must",
+   "size": "est. 3.5 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#726 (part of #715)",
+   "existing": null,
+   "files": [],
+   "assignee": "Zaynab",
+   "reviewer": "Vali"
+  },
+  "#733": {
+   "title": "ChatViewModel: messages, send, closed chat, offline",
+   "kind": "task",
+   "alias": "E16.4",
+   "prio": "must",
+   "size": "est. 2.5 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#733 (part of #715)",
+   "existing": null,
+   "files": [],
+   "assignee": "Ece",
+   "reviewer": "Zaynab"
+  },
+  "#734": {
+   "title": "Chat screen with the \"Explore quests\" button",
+   "kind": "task",
+   "alias": "E16.5",
+   "prio": "must",
+   "size": "est. 3 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#734 (part of #715)",
+   "existing": null,
+   "files": [],
+   "assignee": "Ece",
+   "reviewer": "Vali"
+  },
+  "#735": {
+   "title": "Chat route: \"Start chat\" opens the chat, \"Explore quests\" opens the map",
+   "kind": "task",
+   "alias": "E16.6",
+   "prio": "must",
+   "size": "est. 2 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#735 (part of #715)",
+   "existing": null,
+   "files": [],
+   "assignee": "Ferit",
+   "reviewer": "Vali"
+  },
+  "#736": {
+   "title": "Conversations list: the explorer's open chats",
+   "kind": "task",
+   "alias": "E16.7",
+   "prio": "must",
+   "size": "est. 3 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#736 (part of #715)",
+   "existing": null,
+   "files": [],
+   "assignee": "Vali",
+   "reviewer": "Jiayi"
+  },
+  "#737": {
+   "title": "Function: notify the other explorer of a new message",
+   "kind": "task",
+   "alias": "E16.8",
+   "prio": "must",
+   "size": "est. 3 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#737 (part of #715)",
+   "existing": null,
+   "files": [],
+   "assignee": "Vali",
+   "reviewer": "Zaynab"
+  },
+  "#739": {
+   "title": "History screen of completed quests, opened from Profile",
+   "kind": "task",
+   "alias": "E46.1",
+   "prio": "must",
+   "size": "est. 4.5 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#739 (part of #716)",
+   "existing": null,
+   "files": [],
+   "assignee": "Jiayi",
+   "reviewer": "Yiğit"
+  },
+  "#740": {
+   "title": "Hide the explorer at sign-out",
+   "kind": "task",
+   "alias": "E51.4",
+   "prio": "stretch",
+   "size": "est. 1 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#740 (part of #718)",
+   "existing": null,
+   "files": [],
+   "assignee": "Jiayi",
+   "reviewer": "Ferit"
+  },
+  "#741": {
+   "title": "Filter explorers by walking distance and availability",
+   "kind": "task",
+   "alias": "E52.1",
+   "prio": "stretch",
+   "size": "est. 2.5 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#741 (part of #719)",
+   "existing": null,
+   "files": [],
+   "assignee": "Jiayi",
+   "reviewer": "Alisher"
+  },
+  "#738": {
+   "title": "Open the chat when its notification is tapped",
+   "kind": "task",
+   "alias": "E16.9",
+   "prio": "stretch",
+   "size": "est. 2 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#738 (part of #715)",
+   "existing": null,
+   "files": [],
+   "assignee": "Vali",
+   "reviewer": "Jiayi"
+  },
+  "#742": {
+   "title": "Tap a party code in a message to join that party",
+   "kind": "task",
+   "alias": "E16.10",
+   "prio": "stretch",
+   "size": "est. 2 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#742 (part of #715)",
+   "existing": null,
+   "files": [],
+   "assignee": "Jiayi",
+   "reviewer": "Ece"
+  }
+ },
+ "edges": [
+  {
+   "from": "#720",
+   "to": "#731",
+   "kind": "soft",
+   "blocks": "finish",
+   "reason": "match the Figma frames"
+  },
+  {
+   "from": "#720",
+   "to": "#732",
+   "kind": "soft",
+   "blocks": "finish",
+   "reason": "match the Figma frames"
+  },
+  {
+   "from": "#720",
+   "to": "#730",
+   "kind": "soft",
+   "blocks": "finish",
+   "reason": "match the Figma frames"
+  },
+  {
+   "from": "#720",
+   "to": "#729",
+   "kind": "soft",
+   "blocks": "finish",
+   "reason": "match the Figma frames"
+  },
+  {
+   "from": "#720",
+   "to": "#734",
+   "kind": "soft",
+   "blocks": "finish",
+   "reason": "match the Figma frames"
+  },
+  {
+   "from": "#720",
+   "to": "#739",
+   "kind": "soft",
+   "blocks": "finish",
+   "reason": "match the Figma frames"
+  },
+  {
+   "from": "#721",
+   "to": "#723",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "the ExplorerPresence fields and the schema"
+  },
+  {
+   "from": "#721",
+   "to": "#725",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "implements PresenceRepository"
+  },
+  {
+   "from": "#721",
+   "to": "#727",
+   "kind": "soft",
+   "blocks": "finish",
+   "reason": "codes against the PresenceRepository interface and fake from day 1"
+  },
+  {
+   "from": "#721",
+   "to": "#728",
+   "kind": "soft",
+   "blocks": "finish",
+   "reason": "codes against the PresenceRepository interface and fake from day 1"
+  },
+  {
+   "from": "#723",
+   "to": "#725",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "the emulator tests run against these rules"
+  },
+  {
+   "from": "#725",
+   "to": "#740",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "removes the explorer's presence document"
+  },
+  {
+   "from": "#727",
+   "to": "#731",
+   "kind": "soft",
+   "blocks": "finish",
+   "reason": "uses the agreed NearbyExplorersUiState with fake data"
+  },
+  {
+   "from": "#727",
+   "to": "#732",
+   "kind": "soft",
+   "blocks": "finish",
+   "reason": "uses the agreed NearbyExplorersUiState with fake data"
+  },
+  {
+   "from": "#727",
+   "to": "#741",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "filters the nearby explorers list"
+  },
+  {
+   "from": "#732",
+   "to": "#741",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "the filters sit above the explorers list"
+  },
+  {
+   "from": "#730",
+   "to": "#735",
+   "kind": "soft",
+   "blocks": "finish",
+   "reason": "wires an empty ExplorerProfileSheet(onStartChat) until it is merged"
+  },
+  {
+   "from": "#728",
+   "to": "#729",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "the card shows and changes the VisibilityViewModel state"
+  },
+  {
+   "from": "#722",
+   "to": "#724",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "the chat schema"
+  },
+  {
+   "from": "#722",
+   "to": "#726",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "implements DirectChatRepository"
+  },
+  {
+   "from": "#722",
+   "to": "#733",
+   "kind": "soft",
+   "blocks": "finish",
+   "reason": "codes against the DirectChatRepository interface and fake from day 1"
+  },
+  {
+   "from": "#722",
+   "to": "#735",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "the chat id the route takes"
+  },
+  {
+   "from": "#722",
+   "to": "#736",
+   "kind": "soft",
+   "blocks": "finish",
+   "reason": "codes against the DirectChatRepository interface and fake"
+  },
+  {
+   "from": "#722",
+   "to": "#737",
+   "kind": "soft",
+   "blocks": "finish",
+   "reason": "the message documents the function listens to"
+  },
+  {
+   "from": "#724",
+   "to": "#726",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "the emulator tests run against these rules"
+  },
+  {
+   "from": "#733",
+   "to": "#734",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "draws the ChatViewModel state"
+  },
+  {
+   "from": "#734",
+   "to": "#742",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "the message bubble"
+  },
+  {
+   "from": "#735",
+   "to": "#736",
+   "kind": "soft",
+   "blocks": "finish",
+   "reason": "navigates to a \"Coming soon\" stub until the chat route is merged"
+  },
+  {
+   "from": "#735",
+   "to": "#738",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "opens the chat route"
+  },
+  {
+   "from": "#735",
+   "to": "#742",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "the route to Join a party"
+  },
+  {
+   "from": "#737",
+   "to": "#738",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "the notification's data"
+  }
+ ]
+}

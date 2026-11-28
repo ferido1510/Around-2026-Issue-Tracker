@@ -1,0 +1,679 @@
+{
+ "sprint": "S8",
+ "feature": "Friendship Finder, and Explorer history",
+ "note": "PO's plan, 23 tasks: 19 must-haves (52.5 h) and 4 stretch (7.5 h). E50.1, E16.1, FF.1 and E50.4 unblock the others and are done in the first 2 days; everyone else starts on day 1 against the interface or signature written in both issues. A soft block means: start against the placeholder, merge after it. Jiayi's tasks are leaves: nothing waits on them.",
+ "stories": [
+  {
+   "id": "E50",
+   "title": "See the explorers available near me on the map or in a list",
+   "github": 717
+  },
+  {
+   "id": "E51",
+   "title": "Choose when other explorers can see me",
+   "github": 718
+  },
+  {
+   "id": "E52",
+   "title": "Filter the explorers by walking distance and availability",
+   "github": 719
+  },
+  {
+   "id": "E16",
+   "title": "Chat with an explorer I found nearby",
+   "github": 715
+  },
+  {
+   "id": "E46",
+   "title": "See my previous quests",
+   "github": 716
+  }
+ ],
+ "tasks": [
+  {
+   "key": "#720",
+   "title": "Figma: Friendship Finder and Explorer history",
+   "type": "Must have",
+   "story": "E50",
+   "subId": "FF.1",
+   "estimateHours": 3.0,
+   "github": 720,
+   "assignee": "Ece",
+   "reviewer": "Ferit",
+   "blockedBy": [],
+   "blocks": [
+    {
+     "ref": "#731",
+     "type": "soft",
+     "reason": "match the Figma frames"
+    },
+    {
+     "ref": "#732",
+     "type": "soft",
+     "reason": "match the Figma frames"
+    },
+    {
+     "ref": "#730",
+     "type": "soft",
+     "reason": "match the Figma frames"
+    },
+    {
+     "ref": "#729",
+     "type": "soft",
+     "reason": "match the Figma frames"
+    },
+    {
+     "ref": "#734",
+     "type": "soft",
+     "reason": "match the Figma frames"
+    },
+    {
+     "ref": "#739",
+     "type": "soft",
+     "reason": "match the Figma frames"
+    }
+   ],
+   "closedBy": "Ece",
+   "notes": "Closed on GitHub before the sprint started, so the board shows it done."
+  },
+  {
+   "key": "#721",
+   "title": "ExplorerPresence model, PresenceRepository, its fake and the schema",
+   "type": "Must have",
+   "story": "E50",
+   "subId": "E50.1",
+   "estimateHours": 2.0,
+   "github": 721,
+   "assignee": "Yiğit",
+   "reviewer": "Alisher",
+   "blockedBy": [],
+   "blocks": [
+    {
+     "ref": "#723",
+     "type": "hard",
+     "reason": "the ExplorerPresence fields and the schema"
+    },
+    {
+     "ref": "#725",
+     "type": "hard",
+     "reason": "implements PresenceRepository"
+    },
+    {
+     "ref": "#727",
+     "type": "soft",
+     "reason": "codes against the PresenceRepository interface and fake from day 1"
+    },
+    {
+     "ref": "#728",
+     "type": "soft",
+     "reason": "codes against the PresenceRepository interface and fake from day 1"
+    }
+   ]
+  },
+  {
+   "key": "#723",
+   "title": "Rules for explorer_presence and FirestoreRulesTest",
+   "type": "Must have",
+   "story": "E50",
+   "subId": "E50.2",
+   "estimateHours": 3.0,
+   "github": 723,
+   "assignee": "Yiğit",
+   "reviewer": "Zaynab",
+   "blockedBy": [
+    {
+     "ref": "#721",
+     "type": "hard",
+     "reason": "the ExplorerPresence fields and the schema"
+    }
+   ],
+   "blocks": [
+    {
+     "ref": "#725",
+     "type": "hard",
+     "reason": "the emulator tests run against these rules"
+    }
+   ]
+  },
+  {
+   "key": "#725",
+   "title": "PresenceRepositoryFirestore and emulator tests",
+   "type": "Must have",
+   "story": "E50",
+   "subId": "E50.3",
+   "estimateHours": 3.0,
+   "github": 725,
+   "assignee": "Yiğit",
+   "reviewer": "Alisher",
+   "blockedBy": [
+    {
+     "ref": "#721",
+     "type": "hard",
+     "reason": "implements PresenceRepository"
+    },
+    {
+     "ref": "#723",
+     "type": "hard",
+     "reason": "the emulator tests run against these rules"
+    }
+   ],
+   "blocks": [
+    {
+     "ref": "#740",
+     "type": "hard",
+     "reason": "removes the explorer's presence document"
+    }
+   ]
+  },
+  {
+   "key": "#727",
+   "title": "NearbyExplorersViewModel: available explorers around me, nearest first",
+   "type": "Must have",
+   "story": "E50",
+   "subId": "E50.4",
+   "estimateHours": 3.0,
+   "github": 727,
+   "assignee": "Alisher",
+   "reviewer": "Ferit",
+   "blockedBy": [
+    {
+     "ref": "#721",
+     "type": "soft",
+     "reason": "codes against the PresenceRepository interface and fake from day 1"
+    }
+   ],
+   "blocks": [
+    {
+     "ref": "#731",
+     "type": "soft",
+     "reason": "uses the agreed NearbyExplorersUiState with fake data"
+    },
+    {
+     "ref": "#732",
+     "type": "soft",
+     "reason": "uses the agreed NearbyExplorersUiState with fake data"
+    },
+    {
+     "ref": "#741",
+     "type": "hard",
+     "reason": "filters the nearby explorers list"
+    }
+   ]
+  },
+  {
+   "key": "#731",
+   "title": "Quests / Explorers switch and explorer pins on the map",
+   "type": "Must have",
+   "story": "E50",
+   "subId": "E50.5",
+   "estimateHours": 3.0,
+   "github": 731,
+   "assignee": "Ferit",
+   "reviewer": "Ece",
+   "blockedBy": [
+    {
+     "ref": "#727",
+     "type": "soft",
+     "reason": "uses the agreed NearbyExplorersUiState with fake data"
+    },
+    {
+     "ref": "#720",
+     "type": "soft",
+     "reason": "match the Figma frames"
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "key": "#732",
+   "title": "Explorers list in the nearby sheet (ExplorerCard)",
+   "type": "Must have",
+   "story": "E50",
+   "subId": "E50.6",
+   "estimateHours": 2.5,
+   "github": 732,
+   "assignee": "Ferit",
+   "reviewer": "Ece",
+   "blockedBy": [
+    {
+     "ref": "#727",
+     "type": "soft",
+     "reason": "uses the agreed NearbyExplorersUiState with fake data"
+    },
+    {
+     "ref": "#720",
+     "type": "soft",
+     "reason": "match the Figma frames"
+    }
+   ],
+   "blocks": [
+    {
+     "ref": "#741",
+     "type": "hard",
+     "reason": "the filters sit above the explorers list"
+    }
+   ]
+  },
+  {
+   "key": "#730",
+   "title": "Explorer profile sheet with \"Start chat\"",
+   "type": "Must have",
+   "story": "E50",
+   "subId": "E50.7",
+   "estimateHours": 2.0,
+   "github": 730,
+   "assignee": "Ferit",
+   "reviewer": "Vali",
+   "blockedBy": [
+    {
+     "ref": "#720",
+     "type": "soft",
+     "reason": "match the Figma frames"
+    }
+   ],
+   "blocks": [
+    {
+     "ref": "#735",
+     "type": "soft",
+     "reason": "wires an empty ExplorerProfileSheet(onStartChat) until it is merged"
+    }
+   ]
+  },
+  {
+   "key": "#728",
+   "title": "VisibilityViewModel: show me for 1 h / 2 h / tonight, or hide me",
+   "type": "Must have",
+   "story": "E51",
+   "subId": "E51.1",
+   "estimateHours": 2.5,
+   "github": 728,
+   "assignee": "Alisher",
+   "reviewer": "Yiğit",
+   "blockedBy": [
+    {
+     "ref": "#721",
+     "type": "soft",
+     "reason": "codes against the PresenceRepository interface and fake from day 1"
+    }
+   ],
+   "blocks": [
+    {
+     "ref": "#729",
+     "type": "hard",
+     "reason": "the card shows and changes the VisibilityViewModel state"
+    }
+   ]
+  },
+  {
+   "key": "#729",
+   "title": "\"Meet explorers\" card on Profile",
+   "type": "Must have",
+   "story": "E51",
+   "subId": "E51.2",
+   "estimateHours": 2.0,
+   "github": 729,
+   "assignee": "Alisher",
+   "reviewer": "Jiayi",
+   "blockedBy": [
+    {
+     "ref": "#728",
+     "type": "hard",
+     "reason": "the card shows and changes the VisibilityViewModel state"
+    },
+    {
+     "ref": "#720",
+     "type": "soft",
+     "reason": "match the Figma frames"
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "key": "#740",
+   "title": "Hide the explorer at sign-out",
+   "type": "Stretch",
+   "story": "E51",
+   "subId": "E51.4",
+   "estimateHours": 1.0,
+   "github": 740,
+   "assignee": "Jiayi",
+   "reviewer": "Ferit",
+   "blockedBy": [
+    {
+     "ref": "#725",
+     "type": "hard",
+     "reason": "removes the explorer's presence document"
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "key": "#741",
+   "title": "Filter explorers by walking distance and availability",
+   "type": "Stretch",
+   "story": "E52",
+   "subId": "E52.1",
+   "estimateHours": 2.5,
+   "github": 741,
+   "assignee": "Jiayi",
+   "reviewer": "Alisher",
+   "blockedBy": [
+    {
+     "ref": "#727",
+     "type": "hard",
+     "reason": "filters the nearby explorers list"
+    },
+    {
+     "ref": "#732",
+     "type": "hard",
+     "reason": "the filters sit above the explorers list"
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "key": "#722",
+   "title": "Chat model, DirectChatRepository, its fake and the schema",
+   "type": "Must have",
+   "story": "E16",
+   "subId": "E16.1",
+   "estimateHours": 2.0,
+   "github": 722,
+   "assignee": "Zaynab",
+   "reviewer": "Ece",
+   "blockedBy": [],
+   "blocks": [
+    {
+     "ref": "#724",
+     "type": "hard",
+     "reason": "the chat schema"
+    },
+    {
+     "ref": "#726",
+     "type": "hard",
+     "reason": "implements DirectChatRepository"
+    },
+    {
+     "ref": "#733",
+     "type": "soft",
+     "reason": "codes against the DirectChatRepository interface and fake from day 1"
+    },
+    {
+     "ref": "#735",
+     "type": "hard",
+     "reason": "the chat id the route takes"
+    },
+    {
+     "ref": "#736",
+     "type": "soft",
+     "reason": "codes against the DirectChatRepository interface and fake"
+    },
+    {
+     "ref": "#737",
+     "type": "soft",
+     "reason": "the message documents the function listens to"
+    }
+   ]
+  },
+  {
+   "key": "#724",
+   "title": "Rules: only the 2 explorers read or write, closes after 24 h",
+   "type": "Must have",
+   "story": "E16",
+   "subId": "E16.2",
+   "estimateHours": 3.0,
+   "github": 724,
+   "assignee": "Zaynab",
+   "reviewer": "Yiğit",
+   "blockedBy": [
+    {
+     "ref": "#722",
+     "type": "hard",
+     "reason": "the chat schema"
+    }
+   ],
+   "blocks": [
+    {
+     "ref": "#726",
+     "type": "hard",
+     "reason": "the emulator tests run against these rules"
+    }
+   ]
+  },
+  {
+   "key": "#726",
+   "title": "DirectChatRepositoryFirestore and emulator tests",
+   "type": "Must have",
+   "story": "E16",
+   "subId": "E16.3",
+   "estimateHours": 3.5,
+   "github": 726,
+   "assignee": "Zaynab",
+   "reviewer": "Vali",
+   "blockedBy": [
+    {
+     "ref": "#722",
+     "type": "hard",
+     "reason": "implements DirectChatRepository"
+    },
+    {
+     "ref": "#724",
+     "type": "hard",
+     "reason": "the emulator tests run against these rules"
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "key": "#733",
+   "title": "ChatViewModel: messages, send, closed chat, offline",
+   "type": "Must have",
+   "story": "E16",
+   "subId": "E16.4",
+   "estimateHours": 2.5,
+   "github": 733,
+   "assignee": "Ece",
+   "reviewer": "Zaynab",
+   "blockedBy": [
+    {
+     "ref": "#722",
+     "type": "soft",
+     "reason": "codes against the DirectChatRepository interface and fake from day 1"
+    }
+   ],
+   "blocks": [
+    {
+     "ref": "#734",
+     "type": "hard",
+     "reason": "draws the ChatViewModel state"
+    }
+   ]
+  },
+  {
+   "key": "#734",
+   "title": "Chat screen with the \"Explore quests\" button",
+   "type": "Must have",
+   "story": "E16",
+   "subId": "E16.5",
+   "estimateHours": 3.0,
+   "github": 734,
+   "assignee": "Ece",
+   "reviewer": "Vali",
+   "blockedBy": [
+    {
+     "ref": "#733",
+     "type": "hard",
+     "reason": "draws the ChatViewModel state"
+    },
+    {
+     "ref": "#720",
+     "type": "soft",
+     "reason": "match the Figma frames"
+    }
+   ],
+   "blocks": [
+    {
+     "ref": "#742",
+     "type": "hard",
+     "reason": "the message bubble"
+    }
+   ]
+  },
+  {
+   "key": "#735",
+   "title": "Chat route: \"Start chat\" opens the chat, \"Explore quests\" opens the map",
+   "type": "Must have",
+   "story": "E16",
+   "subId": "E16.6",
+   "estimateHours": 2.0,
+   "github": 735,
+   "assignee": "Ferit",
+   "reviewer": "Vali",
+   "blockedBy": [
+    {
+     "ref": "#722",
+     "type": "hard",
+     "reason": "the chat id the route takes"
+    },
+    {
+     "ref": "#730",
+     "type": "soft",
+     "reason": "wires an empty ExplorerProfileSheet(onStartChat) until it is merged"
+    }
+   ],
+   "blocks": [
+    {
+     "ref": "#736",
+     "type": "soft",
+     "reason": "navigates to a \"Coming soon\" stub until the chat route is merged"
+    },
+    {
+     "ref": "#738",
+     "type": "hard",
+     "reason": "opens the chat route"
+    },
+    {
+     "ref": "#742",
+     "type": "hard",
+     "reason": "the route to Join a party"
+    }
+   ]
+  },
+  {
+   "key": "#736",
+   "title": "Conversations list: the explorer's open chats",
+   "type": "Must have",
+   "story": "E16",
+   "subId": "E16.7",
+   "estimateHours": 3.0,
+   "github": 736,
+   "assignee": "Vali",
+   "reviewer": "Jiayi",
+   "blockedBy": [
+    {
+     "ref": "#722",
+     "type": "soft",
+     "reason": "codes against the DirectChatRepository interface and fake"
+    },
+    {
+     "ref": "#735",
+     "type": "soft",
+     "reason": "navigates to a \"Coming soon\" stub until the chat route is merged"
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "key": "#737",
+   "title": "Function: notify the other explorer of a new message",
+   "type": "Must have",
+   "story": "E16",
+   "subId": "E16.8",
+   "estimateHours": 3.0,
+   "github": 737,
+   "assignee": "Vali",
+   "reviewer": "Zaynab",
+   "blockedBy": [
+    {
+     "ref": "#722",
+     "type": "soft",
+     "reason": "the message documents the function listens to"
+    }
+   ],
+   "blocks": [
+    {
+     "ref": "#738",
+     "type": "hard",
+     "reason": "the notification's data"
+    }
+   ]
+  },
+  {
+   "key": "#738",
+   "title": "Open the chat when its notification is tapped",
+   "type": "Stretch",
+   "story": "E16",
+   "subId": "E16.9",
+   "estimateHours": 2.0,
+   "github": 738,
+   "assignee": "Vali",
+   "reviewer": "Jiayi",
+   "blockedBy": [
+    {
+     "ref": "#735",
+     "type": "hard",
+     "reason": "opens the chat route"
+    },
+    {
+     "ref": "#737",
+     "type": "hard",
+     "reason": "the notification's data"
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "key": "#742",
+   "title": "Tap a party code in a message to join that party",
+   "type": "Stretch",
+   "story": "E16",
+   "subId": "E16.10",
+   "estimateHours": 2.0,
+   "github": 742,
+   "assignee": "Jiayi",
+   "reviewer": "Ece",
+   "blockedBy": [
+    {
+     "ref": "#734",
+     "type": "hard",
+     "reason": "the message bubble"
+    },
+    {
+     "ref": "#735",
+     "type": "hard",
+     "reason": "the route to Join a party"
+    }
+   ],
+   "blocks": []
+  },
+  {
+   "key": "#739",
+   "title": "History screen of completed quests, opened from Profile",
+   "type": "Must have",
+   "story": "E46",
+   "subId": "E46.1",
+   "estimateHours": 4.5,
+   "github": 739,
+   "assignee": "Jiayi",
+   "reviewer": "Yiğit",
+   "blockedBy": [
+    {
+     "ref": "#720",
+     "type": "soft",
+     "reason": "match the Figma frames"
+    }
+   ],
+   "blocks": []
+  }
+ ]
+}
