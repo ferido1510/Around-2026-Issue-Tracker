@@ -424,7 +424,7 @@
    "estimateHours": 1.0,
    "github": 740,
    "assignee": "Jiayi",
-   "reviewer": "Ferit",
+   "reviewer": "Yiğit",
    "blockedBy": [
     {
      "ref": "#725",
@@ -1035,7 +1035,7 @@
    "estimateHours": 0.5,
    "github": 565,
    "assignee": "Yiğit",
-   "reviewer": "Ferit",
+   "reviewer": "Zaynab",
    "blockedBy": [],
    "blocks": [],
    "status": "Sprint Backlog",
