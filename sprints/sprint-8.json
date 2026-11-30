@@ -550,7 +550,7 @@
    "existing": null,
    "files": [],
    "assignee": "Alisher",
-   "reviewer": null,
+   "reviewer": "Ferit",
    "scrum": {
     "status": "Sprint Backlog",
     "priority": "P2",
@@ -572,7 +572,7 @@
    "existing": null,
    "files": [],
    "assignee": "Vali",
-   "reviewer": null,
+   "reviewer": "Ece",
    "scrum": {
     "status": "In Review",
     "priority": "P1",
@@ -597,7 +597,7 @@
    "existing": null,
    "files": [],
    "assignee": "Zaynab",
-   "reviewer": null,
+   "reviewer": "Ece",
    "scrum": {
     "status": "Sprint Backlog",
     "priority": "P2",
@@ -619,7 +619,7 @@
    "existing": null,
    "files": [],
    "assignee": "Alisher",
-   "reviewer": null,
+   "reviewer": "Jiayi",
    "scrum": {
     "status": "Sprint Backlog",
     "priority": "P1",
@@ -641,7 +641,7 @@
    "existing": null,
    "files": [],
    "assignee": "Zaynab",
-   "reviewer": null,
+   "reviewer": "Vali",
    "scrum": {
     "status": "Sprint Backlog",
     "priority": "P2",
@@ -663,7 +663,7 @@
    "existing": null,
    "files": [],
    "assignee": "Zaynab",
-   "reviewer": null,
+   "reviewer": "Jiayi",
    "scrum": {
     "status": "Sprint Backlog",
     "priority": "P1",
@@ -685,7 +685,7 @@
    "existing": null,
    "files": [],
    "assignee": "Yiğit",
-   "reviewer": null,
+   "reviewer": "Jiayi",
    "scrum": {
     "status": "Sprint Backlog",
     "priority": "P2",
@@ -707,7 +707,7 @@
    "existing": null,
    "files": [],
    "assignee": "Yiğit",
-   "reviewer": null,
+   "reviewer": "Vali",
    "scrum": {
     "status": "Sprint Backlog",
     "priority": "P2",
@@ -729,7 +729,7 @@
    "existing": null,
    "files": [],
    "assignee": "Yiğit",
-   "reviewer": null,
+   "reviewer": "Vali",
    "scrum": {
     "status": "Sprint Backlog",
     "priority": "P2",
@@ -751,7 +751,7 @@
    "existing": null,
    "files": [],
    "assignee": "Jiayi",
-   "reviewer": null,
+   "reviewer": "Alisher",
    "scrum": {
     "status": "Sprint Backlog",
     "priority": "P2",
@@ -773,7 +773,7 @@
    "existing": null,
    "files": [],
    "assignee": "Yiğit",
-   "reviewer": null,
+   "reviewer": "Ferit",
    "scrum": {
     "status": "Sprint Backlog",
     "priority": "P2",
