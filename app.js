@@ -12,6 +12,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
 // decision(start) block the start, soft / decision(finish) block the finish,
 // and the board treats both as red.
 let SPRINTS = [];           // from sprints/index.json
+let REPO = "";              // "owner/name" of the app's repository, for links to its pull requests
 let sprintId = null;
 let PLAN = { rows: [], tasks: {}, edges: [] };
 let incoming = new Map();
@@ -471,6 +472,12 @@ function renderTip() {
     <div class="tip-title">${esc(t.title)}</div>
     <div class="tip-meta">${meta}</div>`;
   if (t.existing) html += `<div class="tip-meta">Existing work: ${esc(t.existing)}</div>`;
+  if (t.scrum) {
+    // What the Scrum board says about it (the plan carries this): status, priority, kind of work, pull requests.
+    const prs = (t.scrum.pullRequests || []).map((n) => REPO
+      ? `<a href="https://github.com/${esc(REPO)}/pull/${n}" target="_blank" rel="noopener">PR #${n}</a>` : `PR #${n}`);
+    html += `<div class="tip-meta">Scrum board: ${[t.scrum.status, t.scrum.priority, t.scrum.taskType].filter(Boolean).map(esc).concat(prs).join(" · ")}</div>`;
+  }
   if (t.assignee) {
     const who = (name, mine) => `<b${mine ? ` class="me"` : ""}>${esc(name)}${mine && !isDemo() ? " (you)" : ""}</b>`;
     html += `<div class="tip-people"><span>Assignee ${who(t.assignee, isAssignee(t))}</span>
@@ -991,6 +998,7 @@ async function main() {
   try {
     const index = await fetchJson("sprints/index.json");
     SPRINTS = index.sprints || [];
+    REPO = index.repo || "";
     if (!SPRINTS.length) throw new Error("sprints/index.json lists no sprints");
     const wanted = new URL(location.href).searchParams.get("sprint") || lsGet("tracker-sprint");
     sprintId = (SPRINTS.find((x) => x.id === wanted) || SPRINTS[SPRINTS.length - 1]).id;

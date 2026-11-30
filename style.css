@@ -835,6 +835,7 @@ tr.me > .rowhead { box-shadow: inset 4px 0 0 var(--accent-2); }
 .tip-status.s-done { background: var(--done); }
 .tip-title { font-weight: 700; font-size: 15px; margin: 6px 0 2px; line-height: 1.3; }
 .tip-meta { color: var(--muted); font-size: 12px; }
+.tip-meta a { color: var(--accent-text); font-weight: 600; }
 .tip-people { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-size: 13px; color: var(--muted); }
 .tip-people b { color: var(--text); font-weight: 700; }
 .tip-people b.me { color: var(--accent-text); }

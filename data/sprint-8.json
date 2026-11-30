@@ -1,32 +1,75 @@
 {
  "sprint": "S8",
  "feature": "Friendship Finder, and Explorer history",
- "note": "PO's plan, 23 tasks: 19 must-haves (52.5 h) and 4 stretch (7.5 h). E50.1, E16.1, FF.1 and E50.4 unblock the others and are done in the first 2 days; everyone else starts on day 1 against the interface or signature written in both issues. A soft block means: start against the placeholder, merge after it. Jiayi's tasks are leaves: nothing waits on them.",
+ "note": "PO's plan had 23 tasks: 19 must-haves (52.5 h) and 4 stretch (7.5 h). E50.1, E16.1, FF.1 and E50.4 unblock the others and are done in the first 2 days; everyone else starts on day 1 against the interface or signature written in both issues. A soft block means: start against the placeholder, merge after it. Jiayi's tasks are leaves: nothing waits on them. Updated 2026-11-29 from the Around Scrum Board: 37 tasks (77.3 h, #710 has no estimate): 19 must-haves (52.5 h), 8 stretch (12.5 h), 1 should-have (0.5 h) and 9 with no type in its issue (11.8 h). Left out: #628 (E42, Product Backlog, no sprint) and #755 (not on the board).",
  "stories": [
   {
    "id": "E50",
    "title": "See the explorers available near me on the map or in a list",
-   "github": 717
+   "github": 717,
+   "status": "Sprint Backlog",
+   "priority": "P0"
   },
   {
    "id": "E51",
    "title": "Choose when other explorers can see me",
-   "github": 718
+   "github": 718,
+   "status": "Sprint Backlog",
+   "priority": "P0"
   },
   {
    "id": "E52",
    "title": "Filter the explorers by walking distance and availability",
-   "github": 719
+   "github": 719,
+   "status": "Sprint Backlog",
+   "priority": "P2"
   },
   {
    "id": "E16",
    "title": "Chat with an explorer I found nearby",
-   "github": 715
+   "github": 715,
+   "status": "Sprint Backlog",
+   "priority": "P0"
   },
   {
    "id": "E46",
    "title": "See my previous quests",
-   "github": 716
+   "github": 716,
+   "status": "Sprint Backlog",
+   "priority": "P1"
+  },
+  {
+   "id": "E49",
+   "title": "Scroll through the nearby quests in a list",
+   "github": 688,
+   "status": "In Review",
+   "priority": "P2",
+   "notes": "Stretch story carried over from S7; E49.1-E49.3 were done in S7, only E49.4 (#710) is left."
+  },
+  {
+   "id": "E48",
+   "title": "Be notified when the venue answers my reservation or my proof",
+   "github": 629,
+   "status": "Sprint Backlog",
+   "priority": "P1",
+   "notes": "Carried over from S7; only #711 is left in S8."
+  },
+  {
+   "id": "V23",
+   "title": "Be notified when a party books my quest or sends a proof",
+   "github": 630,
+   "notes": "Added by the tracker: the plan uses this story (#754) but doesn't list it. Title and number from the Sprint 7 plan."
+  },
+  {
+   "id": "E9",
+   "title": "Use the app offline",
+   "github": 406,
+   "notes": "Added by the tracker: the plan uses this story (#745) but doesn't list it. Title and number from the Sprint 7 plan."
+  },
+  {
+   "id": null,
+   "title": "Not part of a story: follow-ups, housekeeping and releases",
+   "github": null
   }
  ],
  "tasks": [
@@ -74,7 +117,11 @@
     }
    ],
    "closedBy": "Ece",
-   "notes": "Closed on GitHub before the sprint started, so the board shows it done."
+   "notes": "Closed on GitHub before the sprint started, so the board shows it done.",
+   "status": "Done",
+   "priority": "P0",
+   "taskType": "Figma",
+   "pullRequests": []
   },
   {
    "key": "#721",
@@ -108,7 +155,11 @@
      "type": "soft",
      "reason": "codes against the PresenceRepository interface and fake from day 1"
     }
-   ]
+   ],
+   "status": "Sprint Backlog",
+   "priority": "P0",
+   "taskType": "Backend",
+   "pullRequests": []
   },
   {
    "key": "#723",
@@ -133,7 +184,11 @@
      "type": "hard",
      "reason": "the emulator tests run against these rules"
     }
-   ]
+   ],
+   "status": "Sprint Backlog",
+   "priority": "P0",
+   "taskType": "Backend",
+   "pullRequests": []
   },
   {
    "key": "#725",
@@ -163,7 +218,11 @@
      "type": "hard",
      "reason": "removes the explorer's presence document"
     }
-   ]
+   ],
+   "status": "Sprint Backlog",
+   "priority": "P0",
+   "taskType": "Backend",
+   "pullRequests": []
   },
   {
    "key": "#727",
@@ -198,6 +257,12 @@
      "type": "hard",
      "reason": "filters the nearby explorers list"
     }
+   ],
+   "status": "In Development",
+   "priority": "P0",
+   "taskType": "Frontend",
+   "pullRequests": [
+    751
    ]
   },
   {
@@ -222,7 +287,11 @@
      "reason": "match the Figma frames"
     }
    ],
-   "blocks": []
+   "blocks": [],
+   "status": "Sprint Backlog",
+   "priority": "P0",
+   "taskType": "Frontend",
+   "pullRequests": []
   },
   {
    "key": "#732",
@@ -252,7 +321,11 @@
      "type": "hard",
      "reason": "the filters sit above the explorers list"
     }
-   ]
+   ],
+   "status": "Sprint Backlog",
+   "priority": "P0",
+   "taskType": "Frontend",
+   "pullRequests": []
   },
   {
    "key": "#730",
@@ -277,7 +350,11 @@
      "type": "soft",
      "reason": "wires an empty ExplorerProfileSheet(onStartChat) until it is merged"
     }
-   ]
+   ],
+   "status": "Sprint Backlog",
+   "priority": "P0",
+   "taskType": "Frontend",
+   "pullRequests": []
   },
   {
    "key": "#728",
@@ -302,6 +379,12 @@
      "type": "hard",
      "reason": "the card shows and changes the VisibilityViewModel state"
     }
+   ],
+   "status": "In Development",
+   "priority": "P0",
+   "taskType": "Frontend",
+   "pullRequests": [
+    752
    ]
   },
   {
@@ -326,7 +409,11 @@
      "reason": "match the Figma frames"
     }
    ],
-   "blocks": []
+   "blocks": [],
+   "status": "Sprint Backlog",
+   "priority": "P0",
+   "taskType": "Frontend",
+   "pullRequests": []
   },
   {
    "key": "#740",
@@ -345,7 +432,11 @@
      "reason": "removes the explorer's presence document"
     }
    ],
-   "blocks": []
+   "blocks": [],
+   "status": "Sprint Backlog",
+   "priority": "P2",
+   "taskType": "Backend",
+   "pullRequests": []
   },
   {
    "key": "#741",
@@ -369,7 +460,11 @@
      "reason": "the filters sit above the explorers list"
     }
    ],
-   "blocks": []
+   "blocks": [],
+   "status": "Sprint Backlog",
+   "priority": "P2",
+   "taskType": "Frontend",
+   "pullRequests": []
   },
   {
    "key": "#722",
@@ -413,6 +508,12 @@
      "type": "soft",
      "reason": "the message documents the function listens to"
     }
+   ],
+   "status": "In Development",
+   "priority": "P0",
+   "taskType": "Backend",
+   "pullRequests": [
+    757
    ]
   },
   {
@@ -438,7 +539,11 @@
      "type": "hard",
      "reason": "the emulator tests run against these rules"
     }
-   ]
+   ],
+   "status": "Sprint Backlog",
+   "priority": "P0",
+   "taskType": "Backend",
+   "pullRequests": []
   },
   {
    "key": "#726",
@@ -462,7 +567,11 @@
      "reason": "the emulator tests run against these rules"
     }
    ],
-   "blocks": []
+   "blocks": [],
+   "status": "Sprint Backlog",
+   "priority": "P0",
+   "taskType": "Backend",
+   "pullRequests": []
   },
   {
    "key": "#733",
@@ -487,7 +596,11 @@
      "type": "hard",
      "reason": "draws the ChatViewModel state"
     }
-   ]
+   ],
+   "status": "Sprint Backlog",
+   "priority": "P0",
+   "taskType": "Frontend",
+   "pullRequests": []
   },
   {
    "key": "#734",
@@ -517,7 +630,11 @@
      "type": "hard",
      "reason": "the message bubble"
     }
-   ]
+   ],
+   "status": "Sprint Backlog",
+   "priority": "P0",
+   "taskType": "Frontend",
+   "pullRequests": []
   },
   {
    "key": "#735",
@@ -557,7 +674,11 @@
      "type": "hard",
      "reason": "the route to Join a party"
     }
-   ]
+   ],
+   "status": "Sprint Backlog",
+   "priority": "P0",
+   "taskType": "Frontend",
+   "pullRequests": []
   },
   {
    "key": "#736",
@@ -581,7 +702,11 @@
      "reason": "navigates to a \"Coming soon\" stub until the chat route is merged"
     }
    ],
-   "blocks": []
+   "blocks": [],
+   "status": "Sprint Backlog",
+   "priority": "P1",
+   "taskType": "Frontend",
+   "pullRequests": []
   },
   {
    "key": "#737",
@@ -606,6 +731,12 @@
      "type": "hard",
      "reason": "the notification's data"
     }
+   ],
+   "status": "In Development",
+   "priority": "P1",
+   "taskType": "Backend",
+   "pullRequests": [
+    753
    ]
   },
   {
@@ -630,7 +761,11 @@
      "reason": "the notification's data"
     }
    ],
-   "blocks": []
+   "blocks": [],
+   "status": "Sprint Backlog",
+   "priority": "P2",
+   "taskType": "Frontend",
+   "pullRequests": []
   },
   {
    "key": "#742",
@@ -654,7 +789,11 @@
      "reason": "the route to Join a party"
     }
    ],
-   "blocks": []
+   "blocks": [],
+   "status": "Sprint Backlog",
+   "priority": "P2",
+   "taskType": "Frontend",
+   "pullRequests": []
   },
   {
    "key": "#739",
@@ -673,7 +812,280 @@
      "reason": "match the Figma frames"
     }
    ],
-   "blocks": []
+   "blocks": [],
+   "status": "Sprint Backlog",
+   "priority": "P1",
+   "taskType": "Frontend",
+   "pullRequests": []
+  },
+  {
+   "key": "#710",
+   "title": "Keep the map's banners off the pulled-up sheet",
+   "type": "Stretch",
+   "story": "E49",
+   "subId": "E49.4",
+   "estimateHours": null,
+   "github": 710,
+   "assignee": "Ece",
+   "reviewer": "Ferit",
+   "blockedBy": [],
+   "blocks": [],
+   "status": "In Review",
+   "priority": "P2",
+   "taskType": "Frontend",
+   "pullRequests": [
+    747
+   ],
+   "notes": "No estimate on the board. Depends on #691 (done in S7). PR #747 open, review requested from Ferit."
+  },
+  {
+   "key": "#711",
+   "title": "Keep the open screen when a notification is tapped",
+   "type": null,
+   "story": "E48",
+   "subId": null,
+   "estimateHours": 3.0,
+   "github": 711,
+   "assignee": "Alisher",
+   "reviewer": null,
+   "blockedBy": [],
+   "blocks": [],
+   "status": "Sprint Backlog",
+   "priority": "P2",
+   "taskType": "Frontend",
+   "pullRequests": [],
+   "notes": "Follow-up of PR #708's review. Body says 'Task for Sprint 8, to plan'."
+  },
+  {
+   "key": "#743",
+   "title": "Show new explorers a first-run onboarding",
+   "type": "Stretch",
+   "story": null,
+   "subId": null,
+   "estimateHours": 3.5,
+   "github": 743,
+   "assignee": "Alisher",
+   "reviewer": null,
+   "blockedBy": [
+    {
+     "ref": "#720",
+     "type": "soft",
+     "reason": "the Friendship Finder page uses the FF.1 look"
+    }
+   ],
+   "blocks": [],
+   "status": "Sprint Backlog",
+   "priority": "P1",
+   "taskType": "Frontend",
+   "pullRequests": [],
+   "notes": "Only once every must-have of the sprint is merged."
+  },
+  {
+   "key": "#754",
+   "title": "Notify the venue once per proof, even when the upload is retried",
+   "type": "Should have",
+   "story": "V23",
+   "subId": null,
+   "estimateHours": 0.5,
+   "github": 754,
+   "assignee": "Vali",
+   "reviewer": null,
+   "blockedBy": [],
+   "blocks": [],
+   "status": "In Review",
+   "priority": "P1",
+   "taskType": "Backend",
+   "pullRequests": [
+    756
+   ],
+   "notes": "Part of V23 (#630, done in S7). Issue body says 2 h; the board says 0.5 h estimated and 0.5 h actual. PR #756 open."
+  },
+  {
+   "key": "#745",
+   "title": "Drop a member's queued proof when the reservation is cancelled",
+   "type": null,
+   "story": "E9",
+   "subId": "E9.9e",
+   "estimateHours": 2.0,
+   "github": 745,
+   "assignee": "Zaynab",
+   "reviewer": null,
+   "blockedBy": [],
+   "blocks": [],
+   "status": "Sprint Backlog",
+   "priority": "P2",
+   "taskType": "Backend",
+   "pullRequests": [],
+   "notes": "Follow-up of #625 (PR #667)."
+  },
+  {
+   "key": "#746",
+   "title": "Move ReservationCanceller to model/reservation",
+   "type": null,
+   "story": null,
+   "subId": null,
+   "estimateHours": 0.5,
+   "github": 746,
+   "assignee": "Zaynab",
+   "reviewer": null,
+   "blockedBy": [],
+   "blocks": [],
+   "status": "Sprint Backlog",
+   "priority": "P2",
+   "taskType": "Backend",
+   "pullRequests": [],
+   "notes": "Follow-up of PR #667's review. No behaviour change."
+  },
+  {
+   "key": "#705",
+   "title": "Share reservation test fixtures and FakeProofUploadQueue",
+   "type": null,
+   "story": null,
+   "subId": null,
+   "estimateHours": 0.5,
+   "github": 705,
+   "assignee": "Zaynab",
+   "reviewer": null,
+   "blockedBy": [],
+   "blocks": [],
+   "status": "Sprint Backlog",
+   "priority": "P1",
+   "taskType": "Config",
+   "pullRequests": [],
+   "notes": "From Jiayi's review of #674."
+  },
+  {
+   "key": "#545",
+   "title": "Warn the venue when an approved party drops below its size",
+   "type": null,
+   "story": null,
+   "subId": null,
+   "estimateHours": 2.0,
+   "github": 545,
+   "assignee": "Yiğit",
+   "reviewer": null,
+   "blockedBy": [],
+   "blocks": [],
+   "status": "Sprint Backlog",
+   "priority": "P2",
+   "taskType": "Frontend",
+   "pullRequests": [],
+   "notes": "Follow-up of PR #485. Flagged in docs/sprint-8-plan.md as outside the sprint goals (move to backlog or S9)."
+  },
+  {
+   "key": "#546",
+   "title": "Share one disabled alpha for buttons",
+   "type": null,
+   "story": null,
+   "subId": null,
+   "estimateHours": 1.0,
+   "github": 546,
+   "assignee": "Yiğit",
+   "reviewer": null,
+   "blockedBy": [],
+   "blocks": [],
+   "status": "Sprint Backlog",
+   "priority": "P2",
+   "taskType": "Frontend",
+   "pullRequests": [],
+   "notes": "Follow-up of PR #508's review. Flagged in docs/sprint-8-plan.md as outside the sprint goals."
+  },
+  {
+   "key": "#615",
+   "title": "Keep a queued proof photo from being discarded",
+   "type": null,
+   "story": null,
+   "subId": null,
+   "estimateHours": 2.0,
+   "github": 615,
+   "assignee": "Yiğit",
+   "reviewer": null,
+   "blockedBy": [],
+   "blocks": [],
+   "status": "Sprint Backlog",
+   "priority": "P2",
+   "taskType": "Backend",
+   "pullRequests": [],
+   "notes": "Follow-up of PR #613's review. Flagged in docs/sprint-8-plan.md as outside the sprint goals."
+  },
+  {
+   "key": "#559",
+   "title": "Use the dark map style for the venue location map",
+   "type": "Stretch",
+   "story": null,
+   "subId": null,
+   "estimateHours": 1.0,
+   "github": 559,
+   "assignee": "Jiayi",
+   "reviewer": null,
+   "blockedBy": [],
+   "blocks": [],
+   "status": "Sprint Backlog",
+   "priority": "P2",
+   "taskType": "Frontend",
+   "pullRequests": [],
+   "notes": "Stretch task carried over from S7."
+  },
+  {
+   "key": "#565",
+   "title": "Keep the quest pager's dots round while swiping",
+   "type": "Stretch",
+   "story": null,
+   "subId": null,
+   "estimateHours": 0.5,
+   "github": 565,
+   "assignee": "Yiğit",
+   "reviewer": null,
+   "blockedBy": [],
+   "blocks": [],
+   "status": "Sprint Backlog",
+   "priority": "P2",
+   "taskType": "Frontend",
+   "pullRequests": [],
+   "notes": "Stretch task carried over from S7. Check Figma first: may be closed if the pill is the design."
+  },
+  {
+   "key": "#709",
+   "title": "Remove the stray KDoc in OverviewScreenTest",
+   "type": null,
+   "story": null,
+   "subId": null,
+   "estimateHours": 0.3,
+   "github": 709,
+   "assignee": "Vali",
+   "reviewer": "Alisher",
+   "blockedBy": [],
+   "blocks": [],
+   "status": "Done",
+   "priority": "P1",
+   "taskType": "Config",
+   "pullRequests": [
+    750
+   ],
+   "closedBy": "Vali",
+   "notes": "Housekeeping, follow-up of PR #707. Merged in PR #750."
+  },
+  {
+   "key": "#748",
+   "title": "Release the v0.1.4 APK from main for the coaches",
+   "type": null,
+   "story": null,
+   "subId": null,
+   "estimateHours": 0.5,
+   "github": 748,
+   "assignee": "Alisher",
+   "reviewer": "Zaynab",
+   "blockedBy": [],
+   "blocks": [],
+   "status": "Done",
+   "priority": "P0",
+   "taskType": "Config",
+   "pullRequests": [
+    749
+   ],
+   "closedBy": "Alisher",
+   "notes": "Release for the coaches, merged in PR #749. One box still unticked: install over v0.1.3 and test on a real phone."
   }
- ]
+ ],
+ "updated": "2026-11-29"
 }

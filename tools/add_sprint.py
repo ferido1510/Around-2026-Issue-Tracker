@@ -60,6 +60,12 @@ ROW_TITLES = {"PROC": "Process (no user story)", "OTHER": "Other tasks"}
 TYPE_PRIO = {"must have": "must", "should have": "should", "stretch": "stretch"}
 
 
+def prio_of(task: dict) -> str:
+    """A task's priority. One whose issue has no type isn't a committed must-have: it counts
+    like a should-have (towards the ultra victory, not the must-have one)."""
+    return TYPE_PRIO[(task.get("type") or "should have").lower()]
+
+
 def load_plan(path: Path) -> dict:
     text = path.read_text(encoding="utf-8")
     if path.suffix == ".json":
@@ -166,15 +172,18 @@ def parse_edge_type(raw: str):
 def convert_assigned(plan: dict):
     """Assigned plan (Sprint 6 onwards) -> rows, tasks, edges."""
     stories = {s["id"]: s for s in plan["stories"]}
+    # An entry with a null id describes the tasks that belong to no story (its title names that row).
+    no_story = stories.pop(None, None)
     tasks = {}
     for t in plan["tasks"]:
         key = t["key"]
         if "/" in key or key in (".", "..") or key in tasks:
             sys.exit(f"Task key {key!r} is duplicated or contains '/'")
         if t.get("story") and t["story"] not in stories:
-            sys.exit(f"{key}: unknown story {t['story']!r}")
-        if t["type"].lower() not in TYPE_PRIO:
-            sys.exit(f"{key}: unknown type {t['type']!r} (use Must have, Should have or Stretch)")
+            print(f"warning: {key} is in story {t['story']!r}, which the plan doesn't list; its row is titled by the ID", file=sys.stderr)
+            stories[t["story"]] = {"id": t["story"], "title": t["story"]}
+        if t.get("type") and t["type"].lower() not in TYPE_PRIO:
+            sys.exit(f"{key}: unknown type {t['type']!r} (use Must have, Should have or Stretch, or leave it out)")
         if not t.get("assignee"):
             sys.exit(f"{key}: missing assignee")
         # No reviewer (e.g. a Figma-only task): the assignee marks it done, nobody approves it.
@@ -203,8 +212,8 @@ def convert_assigned(plan: dict):
 
     rows, stretch_rows = [], []
     for sid in stories:
-        keep = [k for k, t in tasks.items() if t.get("story") == sid and TYPE_PRIO[t["type"].lower()] != "stretch"]
-        late = [k for k, t in tasks.items() if t.get("story") == sid and TYPE_PRIO[t["type"].lower()] == "stretch"]
+        keep = [k for k, t in tasks.items() if t.get("story") == sid and prio_of(t) != "stretch"]
+        late = [k for k, t in tasks.items() if t.get("story") == sid and prio_of(t) == "stretch"]
         if keep:
             rows.append({"id": sid, "title": story_title(sid), "prio": "must", "children": keep})
         if late:
@@ -222,8 +231,9 @@ def convert_assigned(plan: dict):
         while rid in used:
             rid, n = f"{base}{n}", n + 1
         used.add(rid)
-        title = f"{note[:1].upper()}{note[1:]} (no story)" if note else "Other tasks (no story)"
-        late = all(TYPE_PRIO[tasks[k]["type"].lower()] == "stretch" for k in keys)
+        title = (f"{note[:1].upper()}{note[1:]} (no story)" if note
+                 else no_story["title"] if no_story else "Other tasks (no story)")
+        late = all(prio_of(tasks[k]) == "stretch" for k in keys)
         rows.append({"id": rid, "title": title, "prio": "stretch" if late else "must", "children": keys})
     rows += stretch_rows
 
@@ -273,7 +283,7 @@ def convert_assigned(plan: dict):
                 "title": t["title"],
                 "kind": "task",
                 "alias": t.get("subId"),
-                "prio": TYPE_PRIO[t["type"].lower()],
+                "prio": prio_of(t),
                 "size": f"est. {hours:g} h" if hours else None,
                 "window": [None, None],
                 "github": github,
@@ -284,6 +294,11 @@ def convert_assigned(plan: dict):
             }
             if t.get("closedBy"):
                 out["closedBy"] = t["closedBy"]       # already closed elsewhere: the board shows it done
+            scrum = {k: t[k] for k in ("status", "priority", "taskType") if t.get(k)}
+            if t.get("pullRequests"):
+                scrum["pullRequests"] = t["pullRequests"]
+            if scrum:
+                out["scrum"] = scrum                  # the Scrum board's view of it, shown in the hover box
             if t.get("notes"):
                 out["notes"] = words(t["notes"])
             if key in external:
