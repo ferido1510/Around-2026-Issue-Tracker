@@ -1,7 +1,7 @@
 {
  "sprint": "S8",
  "feature": "Friendship Finder, and Explorer history",
- "note": "PO's plan had 23 tasks: 19 must-haves (52.5 h) and 4 stretch (7.5 h). E50.1, E16.1, FF.1 and E50.4 unblock the others and are done in the first 2 days; everyone else starts on day 1 against the interface or signature written in both issues. A soft block means: start against the placeholder, merge after it. Jiayi's tasks are leaves: nothing waits on them. Updated 2026-11-29 from the Around Scrum Board: 37 tasks (77.3 h, #710 has no estimate): 19 must-haves (52.5 h), 8 stretch (12.5 h), 1 should-have (0.5 h) and 9 with no type in its issue (11.8 h). Left out: #628 (E42, Product Backlog, no sprint) and #755 (not on the board).",
+ "note": "PO's plan had 23 tasks: 19 must-haves (52.5 h) and 4 stretch (7.5 h). E50.1, E16.1, FF.1 and E50.4 unblock the others and are done in the first 2 days; everyone else starts on day 1 against the interface or signature written in both issues. A soft block means: start against the placeholder, merge after it. Jiayi's tasks are leaves: nothing waits on them. Updated 2026-11-29 from the Around Scrum Board: 37 tasks (77.3 h, #710 has no estimate): 19 must-haves (52.5 h), 8 stretch (12.5 h), 1 should-have (0.5 h) and 9 with no type in its issue (11.8 h). Left out: #628 (E42, Product Backlog, no sprint) and #755 (not on the board). Updated 2026-12-01: #721 and #729 swapped (Alisher and Yiğit); after the survey #774, #728 is 4 h and #729 3 h, and FF.2 #778 and E51.5 #779 are added; #755, #764, #766, #768, #773 and #774 are on the board, so they are added too.",
  "stories": [
   {
    "id": "E50",
@@ -114,6 +114,11 @@
      "ref": "#739",
      "type": "soft",
      "reason": "match the Figma frames"
+    },
+    {
+     "ref": "#778",
+     "type": "hard",
+     "reason": "updates FF.1's card frames"
     }
    ],
    "closedBy": "Ece",
@@ -131,8 +136,8 @@
    "subId": "E50.1",
    "estimateHours": 2.0,
    "github": 721,
-   "assignee": "Yiğit",
-   "reviewer": "Alisher",
+   "assignee": "Alisher",
+   "reviewer": "Yiğit",
    "blockedBy": [],
    "blocks": [
     {
@@ -156,10 +161,12 @@
      "reason": "codes against the PresenceRepository interface and fake from day 1"
     }
    ],
-   "status": "Sprint Backlog",
+   "status": "Done",
    "priority": "P0",
    "taskType": "Backend",
-   "pullRequests": []
+   "pullRequests": [
+    770
+   ]
   },
   {
    "key": "#723",
@@ -358,11 +365,11 @@
   },
   {
    "key": "#728",
-   "title": "VisibilityViewModel: show me for 1 h / 2 h / tonight, or hide me",
+   "title": "VisibilityViewModel: show me for a chosen time, add 30 min, or hide me",
    "type": "Must have",
    "story": "E51",
    "subId": "E51.1",
-   "estimateHours": 2.5,
+   "estimateHours": 4.0,
    "github": 728,
    "assignee": "Alisher",
    "reviewer": "Yiğit",
@@ -378,9 +385,14 @@
      "ref": "#729",
      "type": "hard",
      "reason": "the card shows and changes the VisibilityViewModel state"
+    },
+    {
+     "ref": "#779",
+     "type": "hard",
+     "reason": "calls the notifications after show, +30 min and hide"
     }
    ],
-   "status": "In Development",
+   "status": "In Review",
    "priority": "P0",
    "taskType": "Frontend",
    "pullRequests": [
@@ -393,9 +405,9 @@
    "type": "Must have",
    "story": "E51",
    "subId": "E51.2",
-   "estimateHours": 2.0,
+   "estimateHours": 3.0,
    "github": 729,
-   "assignee": "Alisher",
+   "assignee": "Yiğit",
    "reviewer": "Jiayi",
    "blockedBy": [
     {
@@ -407,6 +419,11 @@
      "ref": "#720",
      "type": "soft",
      "reason": "match the Figma frames"
+    },
+    {
+     "ref": "#778",
+     "type": "soft",
+     "reason": "match the FF.2 frames"
     }
    ],
    "blocks": [],
@@ -1085,7 +1102,186 @@
    ],
    "closedBy": "Alisher",
    "notes": "Release for the coaches, merged in PR #749. One box still unticked: install over v0.1.3 and test on a real phone."
+  },
+  {
+   "key": "#778",
+   "type": "Must have",
+   "story": "E51",
+   "subId": "FF.2",
+   "github": 778,
+   "blockedBy": [
+    {
+     "ref": "#720",
+     "type": "hard",
+     "reason": "updates FF.1's card frames"
+    }
+   ],
+   "blocks": [
+    {
+     "ref": "#729",
+     "type": "soft",
+     "reason": "match the FF.2 frames"
+    },
+    {
+     "ref": "#779",
+     "type": "soft",
+     "reason": "the notification texts"
+    }
+   ],
+   "pullRequests": [],
+   "title": "Figma: visibility choices, \"+30 min\" and visibility notifications",
+   "estimateHours": 1.0,
+   "assignee": "Zaynab",
+   "reviewer": "Ferit",
+   "status": "Sprint Backlog",
+   "priority": "P0",
+   "taskType": "Figma",
+   "notes": "Added 1 Dec after the survey #774. Ferit reviewed FF.1."
+  },
+  {
+   "key": "#779",
+   "type": "Stretch",
+   "story": "E51",
+   "subId": "E51.5",
+   "github": 779,
+   "blockedBy": [
+    {
+     "ref": "#778",
+     "type": "soft",
+     "reason": "the notification texts"
+    },
+    {
+     "ref": "#728",
+     "type": "hard",
+     "reason": "calls the notifications after show, +30 min and hide"
+    }
+   ],
+   "blocks": [],
+   "pullRequests": [],
+   "title": "Notify the explorer while visible and before it ends",
+   "estimateHours": 4.0,
+   "assignee": "Vali",
+   "reviewer": "Alisher",
+   "status": "Sprint Backlog",
+   "priority": "P2",
+   "taskType": "Frontend",
+   "notes": "Added 1 Dec after the survey #774. Must-have of S9 if not merged in S8."
+  },
+  {
+   "key": "#755",
+   "type": "Should have",
+   "story": "V23",
+   "subId": null,
+   "github": 755,
+   "blockedBy": [],
+   "blocks": [],
+   "pullRequests": [
+    758
+   ],
+   "title": "Stamp a proof's submittedAt on the server",
+   "estimateHours": 0.5,
+   "assignee": "Vali",
+   "reviewer": "Ece",
+   "status": "In Review",
+   "priority": "P1",
+   "taskType": "Config",
+   "notes": "Follow-up of #671's review. Issue body says 3 h; the board says 0.5 h. PR #758: changes requested by Ece."
+  },
+  {
+   "key": "#766",
+   "type": "Should have",
+   "story": "V23",
+   "subId": null,
+   "github": 766,
+   "blockedBy": [],
+   "blocks": [],
+   "pullRequests": [],
+   "title": "Recognise a retried proof upload as the same proof",
+   "estimateHours": 3.0,
+   "assignee": "Vali",
+   "reviewer": "Zaynab",
+   "status": "In Development",
+   "priority": "P1",
+   "taskType": "Backend",
+   "notes": "Follow-up of #754 (#756), which Zaynab reviewed."
+  },
+  {
+   "key": "#764",
+   "type": null,
+   "story": null,
+   "subId": null,
+   "github": 764,
+   "blockedBy": [],
+   "blocks": [],
+   "pullRequests": [],
+   "title": "Move ProfilePictures and decodeAvatar to a shared UI package",
+   "estimateHours": 0.75,
+   "assignee": "Zaynab",
+   "reviewer": "Ferit",
+   "status": "Sprint Backlog",
+   "priority": "P2",
+   "taskType": "Backend",
+   "notes": "Follow-up of PR #761's review."
+  },
+  {
+   "key": "#768",
+   "type": null,
+   "story": null,
+   "subId": null,
+   "github": 768,
+   "blockedBy": [],
+   "blocks": [],
+   "pullRequests": [
+    769
+   ],
+   "title": "Share venue and explorer test fixtures",
+   "estimateHours": 0.5,
+   "assignee": "Zaynab",
+   "reviewer": "Ece",
+   "closedBy": "Zaynab",
+   "status": "Done",
+   "priority": "P1",
+   "taskType": "Config",
+   "notes": "Merged in PR #769 on 1 Dec, approved by Ece."
+  },
+  {
+   "key": "#773",
+   "type": null,
+   "story": null,
+   "subId": null,
+   "github": 773,
+   "blockedBy": [],
+   "blocks": [],
+   "pullRequests": [
+    777
+   ],
+   "title": "Fix flaky notification tap test in MainActivityTest",
+   "estimateHours": 0.5,
+   "assignee": "Zaynab",
+   "reviewer": "Ferit",
+   "status": "In Review",
+   "priority": "P0",
+   "taskType": "Config",
+   "notes": "PR #777 has no reviewer yet."
+  },
+  {
+   "key": "#774",
+   "type": null,
+   "story": "E51",
+   "subId": null,
+   "github": 774,
+   "blockedBy": [],
+   "blocks": [],
+   "pullRequests": [],
+   "title": "Ask users how long they want to stay visible to explorers",
+   "estimateHours": 1.3,
+   "assignee": "Zaynab",
+   "reviewer": "Alisher",
+   "status": "In Review",
+   "priority": "P1",
+   "taskType": "Config",
+   "notes": "The survey; its decision changed #728 and #729 and added #778 and #779."
   }
  ],
- "updated": "2026-11-29"
+ "updated": "2026-12-01"
 }

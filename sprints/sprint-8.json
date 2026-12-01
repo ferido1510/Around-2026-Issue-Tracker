@@ -21,7 +21,9 @@
    "prio": "must",
    "children": [
     "#728",
-    "#729"
+    "#729",
+    "#778",
+    "#774"
    ]
   },
   {
@@ -60,7 +62,9 @@
    "title": "Be notified when a party books my quest or sends a proof (story #630)",
    "prio": "must",
    "children": [
-    "#754"
+    "#754",
+    "#755",
+    "#766"
    ]
   },
   {
@@ -85,7 +89,10 @@
     "#559",
     "#565",
     "#709",
-    "#748"
+    "#748",
+    "#764",
+    "#768",
+    "#773"
    ]
   },
   {
@@ -93,7 +100,8 @@
    "title": "Choose when other explorers can see me: stretch",
    "prio": "stretch",
    "children": [
-    "#740"
+    "#740",
+    "#779"
    ]
   },
   {
@@ -159,12 +167,15 @@
    "github": "#721 (part of #717)",
    "existing": null,
    "files": [],
-   "assignee": "Yiğit",
-   "reviewer": "Alisher",
+   "assignee": "Alisher",
+   "reviewer": "Yiğit",
    "scrum": {
-    "status": "Sprint Backlog",
+    "status": "Done",
     "priority": "P0",
-    "taskType": "Backend"
+    "taskType": "Backend",
+    "pullRequests": [
+     770
+    ]
    }
   },
   "#723": {
@@ -297,11 +308,11 @@
    }
   },
   "#728": {
-   "title": "VisibilityViewModel: show me for 1 h / 2 h / tonight, or hide me",
+   "title": "VisibilityViewModel: show me for a chosen time, add 30 min, or hide me",
    "kind": "task",
    "alias": "E51.1",
    "prio": "must",
-   "size": "est. 2.5 h",
+   "size": "est. 4 h",
    "window": [
     null,
     null
@@ -312,7 +323,7 @@
    "assignee": "Alisher",
    "reviewer": "Yiğit",
    "scrum": {
-    "status": "In Development",
+    "status": "In Review",
     "priority": "P0",
     "taskType": "Frontend",
     "pullRequests": [
@@ -325,7 +336,7 @@
    "kind": "task",
    "alias": "E51.2",
    "prio": "must",
-   "size": "est. 2 h",
+   "size": "est. 3 h",
    "window": [
     null,
     null
@@ -333,13 +344,57 @@
    "github": "#729 (part of #718)",
    "existing": null,
    "files": [],
-   "assignee": "Alisher",
+   "assignee": "Yiğit",
    "reviewer": "Jiayi",
    "scrum": {
     "status": "Sprint Backlog",
     "priority": "P0",
     "taskType": "Frontend"
    }
+  },
+  "#778": {
+   "title": "Figma: visibility choices, \"+30 min\" and visibility notifications",
+   "kind": "task",
+   "alias": "FF.2",
+   "prio": "must",
+   "size": "est. 1 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#778 (part of #718)",
+   "existing": null,
+   "files": [],
+   "assignee": "Zaynab",
+   "reviewer": "Ferit",
+   "scrum": {
+    "status": "Sprint Backlog",
+    "priority": "P0",
+    "taskType": "Figma"
+   },
+   "notes": "Added 1 Dec after the survey #774. Ferit reviewed FF.1."
+  },
+  "#774": {
+   "title": "Ask users how long they want to stay visible to explorers",
+   "kind": "task",
+   "alias": null,
+   "prio": "should",
+   "size": "est. 1.3 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#774 (part of #718)",
+   "existing": null,
+   "files": [],
+   "assignee": "Zaynab",
+   "reviewer": "Alisher",
+   "scrum": {
+    "status": "In Review",
+    "priority": "P1",
+    "taskType": "Config"
+   },
+   "notes": "The survey; its decision changed #728 and #729 and added #778 and #779."
   },
   "#722": {
    "title": "Chat model, DirectChatRepository, its fake and the schema",
@@ -582,6 +637,53 @@
     ]
    },
    "notes": "Part of V23 (#630, done in S7). Issue body says 2 h; the board says 0.5 h estimated and 0.5 h actual. PR #756 open."
+  },
+  "#755": {
+   "title": "Stamp a proof's submittedAt on the server",
+   "kind": "task",
+   "alias": null,
+   "prio": "should",
+   "size": "est. 0.5 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#755 (part of #630)",
+   "existing": null,
+   "files": [],
+   "assignee": "Vali",
+   "reviewer": "Ece",
+   "scrum": {
+    "status": "In Review",
+    "priority": "P1",
+    "taskType": "Config",
+    "pullRequests": [
+     758
+    ]
+   },
+   "notes": "Follow-up of #671's review. Issue body says 3 h; the board says 0.5 h. PR #758: changes requested by Ece."
+  },
+  "#766": {
+   "title": "Recognise a retried proof upload as the same proof",
+   "kind": "task",
+   "alias": null,
+   "prio": "should",
+   "size": "est. 3 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#766 (part of #630)",
+   "existing": null,
+   "files": [],
+   "assignee": "Vali",
+   "reviewer": "Zaynab",
+   "scrum": {
+    "status": "In Development",
+    "priority": "P1",
+    "taskType": "Backend"
+   },
+   "notes": "Follow-up of #754 (#756), which Zaynab reviewed."
   },
   "#745": {
    "title": "Drop a member's queued proof when the reservation is cancelled",
@@ -833,6 +935,79 @@
    },
    "notes": "Release for the coaches, merged in PR #749. One box still unticked: install over v0.1.3 and test on a real phone."
   },
+  "#764": {
+   "title": "Move ProfilePictures and decodeAvatar to a shared UI package",
+   "kind": "task",
+   "alias": null,
+   "prio": "should",
+   "size": "est. 0.75 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#764",
+   "existing": null,
+   "files": [],
+   "assignee": "Zaynab",
+   "reviewer": "Ferit",
+   "scrum": {
+    "status": "Sprint Backlog",
+    "priority": "P2",
+    "taskType": "Backend"
+   },
+   "notes": "Follow-up of PR #761's review."
+  },
+  "#768": {
+   "title": "Share venue and explorer test fixtures",
+   "kind": "task",
+   "alias": null,
+   "prio": "should",
+   "size": "est. 0.5 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#768",
+   "existing": null,
+   "files": [],
+   "assignee": "Zaynab",
+   "reviewer": "Ece",
+   "closedBy": "Zaynab",
+   "scrum": {
+    "status": "Done",
+    "priority": "P1",
+    "taskType": "Config",
+    "pullRequests": [
+     769
+    ]
+   },
+   "notes": "Merged in PR #769 on 1 Dec, approved by Ece."
+  },
+  "#773": {
+   "title": "Fix flaky notification tap test in MainActivityTest",
+   "kind": "task",
+   "alias": null,
+   "prio": "should",
+   "size": "est. 0.5 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#773",
+   "existing": null,
+   "files": [],
+   "assignee": "Zaynab",
+   "reviewer": "Ferit",
+   "scrum": {
+    "status": "In Review",
+    "priority": "P0",
+    "taskType": "Config",
+    "pullRequests": [
+     777
+    ]
+   },
+   "notes": "PR #777 has no reviewer yet."
+  },
   "#740": {
    "title": "Hide the explorer at sign-out",
    "kind": "task",
@@ -853,6 +1028,28 @@
     "priority": "P2",
     "taskType": "Backend"
    }
+  },
+  "#779": {
+   "title": "Notify the explorer while visible and before it ends",
+   "kind": "task",
+   "alias": "E51.5",
+   "prio": "stretch",
+   "size": "est. 4 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#779 (part of #718)",
+   "existing": null,
+   "files": [],
+   "assignee": "Vali",
+   "reviewer": "Alisher",
+   "scrum": {
+    "status": "Sprint Backlog",
+    "priority": "P2",
+    "taskType": "Frontend"
+   },
+   "notes": "Added 1 Dec after the survey #774. Must-have of S9 if not merged in S8."
   },
   "#741": {
    "title": "Filter explorers by walking distance and availability",
@@ -987,6 +1184,13 @@
    "reason": "match the Figma frames"
   },
   {
+   "from": "#720",
+   "to": "#778",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "updates FF.1's card frames"
+  },
+  {
    "from": "#721",
    "to": "#723",
    "kind": "hard",
@@ -1069,6 +1273,20 @@
    "kind": "hard",
    "blocks": "start",
    "reason": "the card shows and changes the VisibilityViewModel state"
+  },
+  {
+   "from": "#728",
+   "to": "#779",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "calls the notifications after show, +30 min and hide"
+  },
+  {
+   "from": "#778",
+   "to": "#729",
+   "kind": "soft",
+   "blocks": "finish",
+   "reason": "match the FF.2 frames"
   },
   {
    "from": "#722",
@@ -1167,6 +1385,13 @@
    "kind": "soft",
    "blocks": "finish",
    "reason": "the Friendship Finder page uses the FF.1 look"
+  },
+  {
+   "from": "#778",
+   "to": "#779",
+   "kind": "soft",
+   "blocks": "finish",
+   "reason": "the notification texts"
   }
  ]
 }
