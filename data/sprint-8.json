@@ -1281,6 +1281,21 @@
    "priority": "P1",
    "taskType": "Config",
    "notes": "The survey; its decision changed #728 and #729 and added #778 and #779."
+  },
+  {
+   "key": "#780",
+   "type": null,
+   "story": null,
+   "subId": null,
+   "github": 780,
+   "blockedBy": [],
+   "blocks": [],
+   "pullRequests": [],
+   "title": "Update the Sprint 8 tracker to the board of 1 Dec",
+   "estimateHours": 0.25,
+   "assignee": "Ferit",
+   "reviewer": "Alisher",
+   "notes": "Follow-up of the #721/#729 swap and the survey #774. Opened by Alisher, who is its reviewer. Done when the live tracker shows 45 tasks, with #721 under Alisher and #729 under Yiğit, #778 and #779 on the E51 row, and the six missing tasks on it."
   }
  ],
  "updated": "2026-12-01"
