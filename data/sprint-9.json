@@ -145,7 +145,7 @@
       "estimateHours": 3.5,
       "github": 868,
       "assignee": "Yiğit",
-      "reviewer": "Vali",
+      "reviewer": "Ferit",
       "blockedBy": [
         {
           "ref": "#866",
@@ -226,7 +226,7 @@
       "estimateHours": 2.5,
       "github": 870,
       "assignee": "Alisher",
-      "reviewer": "Vali",
+      "reviewer": "Ferit",
       "blockedBy": [
         {
           "ref": "#866",
@@ -436,7 +436,7 @@
       "estimateHours": 2.5,
       "github": 874,
       "assignee": "Ece",
-      "reviewer": "Ferit",
+      "reviewer": "Vali",
       "blockedBy": [
         {
           "ref": "#873",
@@ -503,7 +503,7 @@
       "estimateHours": 2,
       "github": 738,
       "assignee": "Vali",
-      "reviewer": "Ferit",
+      "reviewer": "Ece",
       "blockedBy": [
         {
           "ref": "#872",
@@ -726,7 +726,7 @@
       "estimateHours": 4,
       "github": 883,
       "assignee": "Jiayi",
-      "reviewer": "Ferit",
+      "reviewer": "Vali",
       "blockedBy": [],
       "blocks": [
         {
@@ -875,7 +875,7 @@
       "estimateHours": 0.5,
       "github": 887,
       "assignee": "Alisher",
-      "reviewer": "Ferit",
+      "reviewer": "Vali",
       "blockedBy": [
         {
           "ref": "all",
@@ -971,7 +971,7 @@
       "estimateHours": 1.5,
       "github": 857,
       "assignee": "Jiayi",
-      "reviewer": "Ferit",
+      "reviewer": "Vali",
       "blockedBy": [
         {
           "ref": "#871",
@@ -1097,7 +1097,7 @@
       "estimateHours": 2,
       "github": 860,
       "assignee": "Zaynab",
-      "reviewer": "Vali",
+      "reviewer": "Ferit",
       "blockedBy": [],
       "blocks": [
         {

@@ -158,7 +158,7 @@
     "app/src/androidTest/java/com/github/aroundteam2026/aroundapp/model/ (emulator tests)"
    ],
    "assignee": "Yiğit",
-   "reviewer": "Vali"
+   "reviewer": "Ferit"
   },
   "#869": {
    "title": "Function: keep the chat summary and close the chat on cancel",
@@ -201,7 +201,7 @@
     "README.md (functions list)"
    ],
    "assignee": "Alisher",
-   "reviewer": "Vali",
+   "reviewer": "Ferit",
    "notes": "Function needs a manual deploy."
   },
   "#871": {
@@ -301,7 +301,7 @@
     "app/src/test/java/com/github/aroundteam2026/aroundapp/ui/navigation/"
    ],
    "assignee": "Ece",
-   "reviewer": "Ferit"
+   "reviewer": "Vali"
   },
   "#888": {
    "title": "User feedback on the venue chat",
@@ -500,7 +500,7 @@
     "app/src/androidTest/java/com/github/aroundteam2026/aroundapp/e2e/ (new journey test)"
    ],
    "assignee": "Jiayi",
-   "reviewer": "Ferit"
+   "reviewer": "Vali"
   },
   "#884": {
    "title": "Offline check of every main flow",
@@ -575,7 +575,7 @@
     "GitHub Releases"
    ],
    "assignee": "Alisher",
-   "reviewer": "Ferit",
+   "reviewer": "Vali",
    "notes": "On Dec 10.",
    "external": [
     {
@@ -623,7 +623,7 @@
     "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/map, chat, visibility, quest, completion, proof, picture, overview, joinparty, profile"
    ],
    "assignee": "Jiayi",
-   "reviewer": "Ferit",
+   "reviewer": "Vali",
    "notes": "Comments only."
   },
   "#858": {
@@ -725,7 +725,7 @@
     "app/src/test/java/com/github/aroundteam2026/aroundapp/ui/chat/MyChatsViewModelTest.kt"
    ],
    "assignee": "Zaynab",
-   "reviewer": "Vali",
+   "reviewer": "Ferit",
    "notes": "Follow-up of #829 / #845."
   },
   "#861": {
@@ -784,7 +784,7 @@
     "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/notification/"
    ],
    "assignee": "Vali",
-   "reviewer": "Ferit",
+   "reviewer": "Ece",
    "notes": "#735 and #737 are merged."
   }
  },
