@@ -147,7 +147,9 @@ const STATUS_LABEL = { blocked: "Blocked", free: "Free", progress: "In progress"
 
 function buildGrid() {
   const boxCount = { n: 0 };
-  const cols = [...GRID.map((name) => ({ name })), ...(GRID_NO_REVIEW ? [{ name: "No review", none: true }] : [])];
+  // A column per reviewer who has something to review (none of them, until reviewers are picked), and one for "No review".
+  const reviewers = GRID.filter((name) => ALL_IDS.some((id) => sameName(PLAN.tasks[id].reviewer, name)));
+  const cols = [...reviewers.map((name) => ({ name })), ...(GRID_NO_REVIEW ? [{ name: "No review", none: true }] : [])];
   let html = `<thead><tr><th class="corner" scope="col"><span>Assignee ↓</span><span>Reviewer →</span></th>`;
   for (const c of cols) {
     html += `<th scope="col" class="colhead person${c.none ? " none" : ""}" data-person="${c.none ? "" : esc(norm(c.name))}"><b class="pname">${esc(c.name)}</b><i class="pcount"></i></th>`;

@@ -1,0 +1,823 @@
+{
+  "sprint": "S9",
+  "feature": "Venue ↔ explorer chat, and the M3 deliverables",
+  "note": "Built from the Scrum Board on 4 Dec. M3 deliverables are due Fri 11 Dec, 08:45; PRs must be ready for review by Thu 10 Dec, 08:45. Reviewers aren't picked yet (null). Touched files come from the issues; new files are approximate.",
+  "stories": [
+    {
+      "id": "E42",
+      "title": "Message the venue about my reservation",
+      "github": 628
+    },
+    {
+      "id": "V20",
+      "title": "Message the parties of my approved reservations",
+      "github": 863
+    },
+    {
+      "id": "E16",
+      "title": "Chat with an explorer I found nearby",
+      "github": 715
+    },
+    {
+      "id": "E50",
+      "title": "See the explorers available near me",
+      "github": 717
+    },
+    {
+      "id": "E38",
+      "title": "See the quests I've already picked up, offline",
+      "github": 875
+    },
+    {
+      "id": "M3",
+      "title": "M3 deliverables",
+      "github": 864
+    },
+    {
+      "id": "KDoc",
+      "title": "Review the KDoc for M3",
+      "github": 851
+    }
+  ],
+  "tasks": [
+    {
+      "key": "T1",
+      "title": "Reservation chat model, `ReservationChatRepository` and its fake",
+      "type": "Must have",
+      "story": "E42",
+      "subId": "E42.4",
+      "estimateHours": 2.5,
+      "github": 866,
+      "assignee": "Yiğit",
+      "reviewer": null,
+      "blockedBy": [
+        {
+          "ref": "decision",
+          "type": "decision · start",
+          "reason": "the closing time: proposed 7 days after the reservation's createdAt"
+        }
+      ],
+      "blocks": [
+        {
+          "ref": "#867",
+          "type": "hard",
+          "reason": "the schema and the closing time"
+        },
+        {
+          "ref": "#868",
+          "type": "hard",
+          "reason": "implements its interface"
+        },
+        {
+          "ref": "#869",
+          "type": "hard",
+          "reason": "the schema of chats/{reservationId}"
+        },
+        {
+          "ref": "#870",
+          "type": "hard",
+          "reason": "the schema of chats/{reservationId}"
+        },
+        {
+          "ref": "#871",
+          "type": "hard",
+          "reason": "its interface and fake"
+        },
+        {
+          "ref": "#873",
+          "type": "hard",
+          "reason": "observeOpenChatsOf and the fake"
+        }
+      ],
+      "touchedFiles": [
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/model/chat/ (new ReservationChat files)",
+        "app/src/testSupport/java/ (FakeReservationChatRepository)",
+        "docs/firestore-schema.md"
+      ],
+      "notes": "Do first: almost every other chat task builds on this interface and fake."
+    },
+    {
+      "key": "T2",
+      "title": "Rules for `chats/{reservationId}` and its messages",
+      "type": "Must have",
+      "story": "E42",
+      "subId": "E42.5",
+      "estimateHours": 3,
+      "github": 867,
+      "assignee": "Zaynab",
+      "reviewer": null,
+      "blockedBy": [
+        {
+          "ref": "#866",
+          "type": "hard",
+          "reason": "the schema and the closing time"
+        }
+      ],
+      "blocks": [
+        {
+          "ref": "#868",
+          "type": "hard",
+          "reason": "the emulator tests need the rules"
+        }
+      ],
+      "touchedFiles": [
+        "firestore.rules",
+        "app/src/androidTest/java/com/github/aroundteam2026/aroundapp/model/FirestoreRulesTest.kt"
+      ],
+      "notes": "Rules need a manual deploy."
+    },
+    {
+      "key": "T3",
+      "title": "`ReservationChatRepositoryFirestore` and emulator tests",
+      "type": "Must have",
+      "story": "E42",
+      "subId": "E42.6",
+      "estimateHours": 3.5,
+      "github": 868,
+      "assignee": "Yiğit",
+      "reviewer": null,
+      "blockedBy": [
+        {
+          "ref": "#866",
+          "type": "hard",
+          "reason": "implements its interface"
+        },
+        {
+          "ref": "#867",
+          "type": "hard",
+          "reason": "the emulator tests need the rules"
+        }
+      ],
+      "blocks": [],
+      "touchedFiles": [
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/model/chat/ (ReservationChatRepositoryFirestore, provider)",
+        "app/src/androidTest/java/com/github/aroundteam2026/aroundapp/model/ (emulator tests)"
+      ]
+    },
+    {
+      "key": "T4",
+      "title": "Function: keep the chat summary and close the chat on cancel",
+      "type": "Must have",
+      "story": "E42",
+      "subId": "E42.7",
+      "estimateHours": 3,
+      "github": 869,
+      "assignee": "Vali",
+      "reviewer": null,
+      "blockedBy": [
+        {
+          "ref": "#866",
+          "type": "hard",
+          "reason": "the schema of chats/{reservationId}"
+        }
+      ],
+      "blocks": [],
+      "touchedFiles": [
+        "functions/src/ (new file)",
+        "functions/src/index.ts",
+        "functions/test/",
+        "README.md (functions list)"
+      ],
+      "notes": "Function needs a manual deploy."
+    },
+    {
+      "key": "T5",
+      "title": "Function: notify the other side of a new chat message",
+      "type": "Must have",
+      "story": "E42",
+      "subId": "E42.8",
+      "estimateHours": 2.5,
+      "github": 870,
+      "assignee": "Alisher",
+      "reviewer": null,
+      "blockedBy": [
+        {
+          "ref": "#866",
+          "type": "hard",
+          "reason": "the schema of chats/{reservationId}"
+        }
+      ],
+      "blocks": [],
+      "touchedFiles": [
+        "functions/src/ (new file, reuses notify.ts)",
+        "functions/src/index.ts",
+        "functions/test/",
+        "README.md (functions list)"
+      ],
+      "notes": "Function needs a manual deploy."
+    },
+    {
+      "key": "T6",
+      "title": "`ReservationChatViewModel`",
+      "type": "Must have",
+      "story": "E42",
+      "subId": "E42.9",
+      "estimateHours": 3,
+      "github": 871,
+      "assignee": "Ece",
+      "reviewer": null,
+      "blockedBy": [
+        {
+          "ref": "#866",
+          "type": "hard",
+          "reason": "its interface and fake"
+        }
+      ],
+      "blocks": [
+        {
+          "ref": "#872",
+          "type": "hard",
+          "reason": "the screen shows its state"
+        }
+      ],
+      "touchedFiles": [
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/chat/ (ReservationChatViewModel)",
+        "app/src/test/java/com/github/aroundteam2026/aroundapp/ui/chat/"
+      ],
+      "notes": "Reuses what ChatViewModel (#761) does."
+    },
+    {
+      "key": "T7",
+      "title": "The reservation chat screen, from Quest details",
+      "type": "Must have",
+      "story": "E42",
+      "subId": "E42.10",
+      "estimateHours": 2.5,
+      "github": 872,
+      "assignee": "Ferit",
+      "reviewer": null,
+      "blockedBy": [
+        {
+          "ref": "#871",
+          "type": "hard",
+          "reason": "the screen shows its state"
+        }
+      ],
+      "blocks": [
+        {
+          "ref": "#874",
+          "type": "hard",
+          "reason": "the chat screen to open"
+        }
+      ],
+      "touchedFiles": [
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/chat/ (reuses ChatBubble, ChatComposer)",
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/venuepage/QuestDetailsScreen.kt",
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/navigation/AroundApp.kt"
+      ],
+      "notes": "Can start against the fake and the ViewModel's state."
+    },
+    {
+      "key": "T8",
+      "title": "Figma: the venue's list of open chats",
+      "type": "Must have",
+      "story": "V20",
+      "subId": "E42.3",
+      "estimateHours": 1,
+      "github": 865,
+      "assignee": "Ece",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [
+        {
+          "ref": "#873",
+          "type": "decision · start",
+          "reason": "the list's frames"
+        },
+        {
+          "ref": "#888",
+          "type": "soft",
+          "reason": "frames to show, or the APK once the chat works"
+        }
+      ],
+      "touchedFiles": [
+        "Figma, M3 page"
+      ],
+      "notes": "Figma task: no reviewer."
+    },
+    {
+      "key": "T9",
+      "title": "The venue's open chats: ViewModel and list",
+      "type": "Must have",
+      "story": "V20",
+      "subId": "V20.1",
+      "estimateHours": 4,
+      "github": 873,
+      "assignee": "Ferit",
+      "reviewer": null,
+      "blockedBy": [
+        {
+          "ref": "#866",
+          "type": "hard",
+          "reason": "observeOpenChatsOf and the fake"
+        },
+        {
+          "ref": "#865",
+          "type": "decision · start",
+          "reason": "the list's frames"
+        }
+      ],
+      "blocks": [
+        {
+          "ref": "#874",
+          "type": "hard",
+          "reason": "the list to tap"
+        }
+      ],
+      "touchedFiles": [
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/dashboard/ (entry from the Dashboard)",
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/chat/ (venue chat list)",
+        "app/src/test/java/com/github/aroundteam2026/aroundapp/ui/"
+      ]
+    },
+    {
+      "key": "T10",
+      "title": "Open a chat from the venue's list",
+      "type": "Must have",
+      "story": "V20",
+      "subId": "V20.2",
+      "estimateHours": 2.5,
+      "github": 874,
+      "assignee": "Ece",
+      "reviewer": null,
+      "blockedBy": [
+        {
+          "ref": "#873",
+          "type": "hard",
+          "reason": "the list to tap"
+        },
+        {
+          "ref": "#872",
+          "type": "hard",
+          "reason": "the chat screen to open"
+        }
+      ],
+      "blocks": [],
+      "touchedFiles": [
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/navigation/AroundApp.kt",
+        "app/src/test/java/com/github/aroundteam2026/aroundapp/ui/navigation/"
+      ]
+    },
+    {
+      "key": "T11",
+      "title": "User feedback on the venue chat",
+      "type": "Must have",
+      "story": "V20",
+      "subId": "V20.3",
+      "estimateHours": 1.5,
+      "github": 888,
+      "assignee": "Yiğit",
+      "reviewer": null,
+      "blockedBy": [
+        {
+          "ref": "#865",
+          "type": "soft",
+          "reason": "frames to show, or the APK once the chat works"
+        }
+      ],
+      "blocks": [],
+      "touchedFiles": [
+        "Wiki: User research"
+      ],
+      "notes": "Non-code task."
+    },
+    {
+      "key": "T12",
+      "title": "Open the chat when its notification is tapped",
+      "type": "Stretch",
+      "story": "E16",
+      "subId": "E16.9",
+      "estimateHours": 2,
+      "github": 738,
+      "assignee": "Vali",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [],
+      "touchedFiles": [
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/navigation/AroundApp.kt",
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/notification/"
+      ],
+      "notes": "#735 and #737 are merged."
+    },
+    {
+      "key": "T13",
+      "title": "Stop explorers from listing presences that have ended",
+      "type": "Must have",
+      "story": "E50",
+      "subId": null,
+      "estimateHours": 2,
+      "github": 889,
+      "assignee": "Ferit",
+      "reviewer": null,
+      "blockedBy": [
+        {
+          "ref": "decision",
+          "type": "decision · start",
+          "reason": "scheduled cleanup, a list rule, or both; record the choice in the issue"
+        }
+      ],
+      "blocks": [],
+      "touchedFiles": [
+        "firestore.rules",
+        "app/src/androidTest/java/com/github/aroundteam2026/aroundapp/model/FirestoreRulesTest.kt",
+        "functions/src/ (if a cleanup function)",
+        "docs/firestore-schema.md"
+      ],
+      "notes": "Privacy bug. Needs a manual deploy."
+    },
+    {
+      "key": "T14",
+      "title": "The Quests tab offline",
+      "type": "Must have",
+      "story": "E38",
+      "subId": "E38.1",
+      "estimateHours": 3,
+      "github": 876,
+      "assignee": "Zaynab",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [],
+      "touchedFiles": [
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/quest/list/",
+        "app/src/test/java/com/github/aroundteam2026/aroundapp/ui/quest/list/"
+      ]
+    },
+    {
+      "key": "T15",
+      "title": "Figma: the file as \"M3\", linked from the README",
+      "type": "Must have",
+      "story": "M3",
+      "subId": "M3.1",
+      "estimateHours": 1,
+      "github": 877,
+      "assignee": "Ferit",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [],
+      "touchedFiles": [
+        "Figma",
+        "README.md"
+      ]
+    },
+    {
+      "key": "T16",
+      "title": "Wiki: the hard parts",
+      "type": "Must have",
+      "story": "M3",
+      "subId": "M3.2",
+      "estimateHours": 1.5,
+      "github": 878,
+      "assignee": "Yiğit",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [],
+      "touchedFiles": [
+        "Wiki"
+      ],
+      "notes": "Team task."
+    },
+    {
+      "key": "T17",
+      "title": "Wiki: team conventions",
+      "type": "Must have",
+      "story": "M3",
+      "subId": "M3.3",
+      "estimateHours": 1.5,
+      "github": 879,
+      "assignee": "Vali",
+      "reviewer": null,
+      "blockedBy": [
+        {
+          "ref": "#882",
+          "type": "soft",
+          "reason": "must agree with AGENTS.md"
+        }
+      ],
+      "blocks": [],
+      "touchedFiles": [
+        "Wiki"
+      ],
+      "notes": "Team task."
+    },
+    {
+      "key": "T18",
+      "title": "Wiki: contribution and development workflow",
+      "type": "Must have",
+      "story": "M3",
+      "subId": "M3.4",
+      "estimateHours": 1.5,
+      "github": 880,
+      "assignee": "Zaynab",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [],
+      "touchedFiles": [
+        "Wiki"
+      ],
+      "notes": "Team task."
+    },
+    {
+      "key": "T19",
+      "title": "Wiki: the agentic pipeline",
+      "type": "Must have",
+      "story": "M3",
+      "subId": "M3.5",
+      "estimateHours": 1.5,
+      "github": 881,
+      "assignee": "Ece",
+      "reviewer": null,
+      "blockedBy": [
+        {
+          "ref": "#882",
+          "type": "soft",
+          "reason": "describes AGENTS.md"
+        }
+      ],
+      "blocks": [],
+      "touchedFiles": [
+        "Wiki"
+      ],
+      "notes": "Team task."
+    },
+    {
+      "key": "T20",
+      "title": "AGENTS.md pass",
+      "type": "Must have",
+      "story": "M3",
+      "subId": "M3.6",
+      "estimateHours": 1,
+      "github": 882,
+      "assignee": "Alisher",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [
+        {
+          "ref": "#879",
+          "type": "soft",
+          "reason": "must agree with AGENTS.md"
+        },
+        {
+          "ref": "#881",
+          "type": "soft",
+          "reason": "describes AGENTS.md"
+        }
+      ],
+      "touchedFiles": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "key": "T21",
+      "title": "E2E: the Friendship Finder journey",
+      "type": "Must have",
+      "story": "M3",
+      "subId": "M3.7",
+      "estimateHours": 4,
+      "github": 883,
+      "assignee": "Jiayi",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [],
+      "touchedFiles": [
+        "app/src/androidTest/java/com/github/aroundteam2026/aroundapp/e2e/ (new journey test)"
+      ]
+    },
+    {
+      "key": "T22",
+      "title": "Offline check of every main flow",
+      "type": "Must have",
+      "story": "M3",
+      "subId": "M3.8",
+      "estimateHours": 2,
+      "github": 884,
+      "assignee": "Zaynab",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [],
+      "touchedFiles": [
+        "Issue comment, new issues"
+      ],
+      "notes": "Non-code task."
+    },
+    {
+      "key": "T23",
+      "title": "APK bug-bash: explorer flows",
+      "type": "Must have",
+      "story": "M3",
+      "subId": "M3.9",
+      "estimateHours": 1.5,
+      "github": 885,
+      "assignee": "Alisher",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [],
+      "touchedFiles": [
+        "New issues"
+      ],
+      "notes": "Non-code task."
+    },
+    {
+      "key": "T24",
+      "title": "APK bug-bash: venue flows",
+      "type": "Must have",
+      "story": "M3",
+      "subId": "M3.10",
+      "estimateHours": 1.5,
+      "github": 886,
+      "assignee": "Vali",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [],
+      "touchedFiles": [
+        "New issues"
+      ],
+      "notes": "Non-code task."
+    },
+    {
+      "key": "T25",
+      "title": "Release the final M3 APK",
+      "type": "Must have",
+      "story": "M3",
+      "subId": "M3.11",
+      "estimateHours": 0.5,
+      "github": 887,
+      "assignee": "Alisher",
+      "reviewer": null,
+      "blockedBy": [
+        {
+          "ref": "all",
+          "type": "hard",
+          "reason": "everything merged by Dec 10"
+        }
+      ],
+      "blocks": [],
+      "touchedFiles": [
+        "GitHub Releases"
+      ],
+      "notes": "On Dec 10."
+    },
+    {
+      "key": "T26",
+      "title": "Complete the architecture diagram: party codes, chat reminders, Cloud Scheduler",
+      "type": "Must have",
+      "story": null,
+      "subId": null,
+      "estimateHours": 1,
+      "github": 892,
+      "assignee": "Jiayi",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [],
+      "touchedFiles": [
+        "docs/architecture/around-architecture-diagram-editable.drawio",
+        "docs/architecture/ (exports)"
+      ],
+      "notes": "Follow-up of #891's review. Team task."
+    },
+    {
+      "key": "T27",
+      "title": "Review the KDoc of the data and repositories",
+      "type": "Must have",
+      "story": "KDoc",
+      "subId": null,
+      "estimateHours": 1.5,
+      "github": 856,
+      "assignee": "Alisher",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [],
+      "touchedFiles": [
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/model/",
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/worker/",
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/resources/"
+      ],
+      "notes": "Comments only."
+    },
+    {
+      "key": "T28",
+      "title": "Review the KDoc of the explorer's screens",
+      "type": "Must have",
+      "story": "KDoc",
+      "subId": null,
+      "estimateHours": 1.5,
+      "github": 857,
+      "assignee": "Jiayi",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [],
+      "touchedFiles": [
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/map, chat, visibility, quest, completion, proof, picture, overview, joinparty, profile"
+      ],
+      "notes": "Comments only."
+    },
+    {
+      "key": "T29",
+      "title": "Review the KDoc of the venue's screens",
+      "type": "Must have",
+      "story": "KDoc",
+      "subId": null,
+      "estimateHours": 1.5,
+      "github": 858,
+      "assignee": "Jiayi",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [],
+      "touchedFiles": [
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/venue, venuepage, dashboard, review"
+      ],
+      "notes": "Comments only."
+    },
+    {
+      "key": "T30",
+      "title": "Review the KDoc of the shared UI",
+      "type": "Must have",
+      "story": "KDoc",
+      "subId": null,
+      "estimateHours": 1.5,
+      "github": 859,
+      "assignee": "Ece",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [],
+      "touchedFiles": [
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/navigation, auth, onboarding, notification, theme, ui/*.kt"
+      ],
+      "notes": "Comments only, plus the clearGoogleCredential KDoc from #846's review."
+    },
+    {
+      "key": "T31",
+      "title": "Share the remaining main buttons and scroll columns",
+      "type": "Must have",
+      "story": null,
+      "subId": null,
+      "estimateHours": 3,
+      "github": 804,
+      "assignee": "Alisher",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [],
+      "touchedFiles": [
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/theme/AroundButton.kt",
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/ScreenLayouts.kt",
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/auth/AuthScreen.kt",
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/venue/VenueInitializationScreen.kt",
+        "+6 other screens"
+      ],
+      "notes": "In review."
+    },
+    {
+      "key": "T32",
+      "title": "Load My chats pictures in MyChatsViewModel",
+      "type": "Must have",
+      "story": null,
+      "subId": null,
+      "estimateHours": 2,
+      "github": 860,
+      "assignee": "Zaynab",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [],
+      "touchedFiles": [
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/chat/MyChatsViewModel.kt",
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/chat/MyChatsScreen.kt",
+        "app/src/test/java/com/github/aroundteam2026/aroundapp/ui/chat/MyChatsViewModelTest.kt"
+      ],
+      "notes": "Follow-up of #829 / #845."
+    },
+    {
+      "key": "T33",
+      "title": "Test that leaving the map stops explorer pictures",
+      "type": "Must have",
+      "story": null,
+      "subId": null,
+      "estimateHours": 0.5,
+      "github": 861,
+      "assignee": "Zaynab",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [],
+      "touchedFiles": [
+        "app/src/test/java/com/github/aroundteam2026/aroundapp/ui/map/MapScreenExplorersTest.kt"
+      ],
+      "notes": "Follow-up of #829 / #845."
+    },
+    {
+      "key": "T34",
+      "title": "Turn kept proof photo URIs into files with toFile()",
+      "type": "Must have",
+      "story": null,
+      "subId": null,
+      "estimateHours": 1,
+      "github": 843,
+      "assignee": "Vali",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [],
+      "touchedFiles": [
+        "app/src/main/java/com/github/aroundteam2026/aroundapp/model/reservation/ProofUploadQueueWorkManager.kt",
+        "app/src/test/java/com/github/aroundteam2026/aroundapp/model/reservation/ProofUploadQueueWorkManagerTest.kt"
+      ],
+      "notes": "Follow-up of #809's review."
+    }
+  ]
+}
