@@ -1,7 +1,7 @@
 {
   "sprint": "S9",
   "feature": "Venue ↔ explorer chat, and the M3 deliverables",
-  "note": "Built from the Scrum Board on 4 Dec. M3 deliverables are due Fri 11 Dec, 08:45; PRs must be ready for review by Thu 10 Dec, 08:45. Reviewers aren't picked yet (null). Touched files come from the issues; new files are approximate.",
+  "note": "Built from the Scrum Board on 4 Dec. M3 deliverables are due Fri 11 Dec, 08:45; PRs must be ready for review by Thu 10 Dec, 08:45. Reviewers aren't picked yet (null). Touched files come from the issues; new files are approximate. On 7 Dec the tracker picked the reviewers (by workload) and added the missing blockers: all soft or merge-order only, except that the release #887 follows both bug-bashes.",
   "stories": [
     {
       "id": "E42",
@@ -49,7 +49,7 @@
       "estimateHours": 2.5,
       "github": 866,
       "assignee": "Yiğit",
-      "reviewer": null,
+      "reviewer": "Zaynab",
       "blockedBy": [
         {
           "ref": "decision",
@@ -87,6 +87,11 @@
           "ref": "#873",
           "type": "hard",
           "reason": "observeOpenChatsOf and the fake"
+        },
+        {
+          "ref": "#856",
+          "type": "soft",
+          "reason": "documents the new model/chat classes"
         }
       ],
       "touchedFiles": [
@@ -105,7 +110,7 @@
       "estimateHours": 3,
       "github": 867,
       "assignee": "Zaynab",
-      "reviewer": null,
+      "reviewer": "Yiğit",
       "blockedBy": [
         {
           "ref": "#866",
@@ -118,6 +123,11 @@
           "ref": "#868",
           "type": "hard",
           "reason": "the emulator tests need the rules"
+        },
+        {
+          "ref": "#889",
+          "type": "file · finish",
+          "reason": "both change firestore.rules and FirestoreRulesTest; merge one at a time"
         }
       ],
       "touchedFiles": [
@@ -135,7 +145,7 @@
       "estimateHours": 3.5,
       "github": 868,
       "assignee": "Yiğit",
-      "reviewer": null,
+      "reviewer": "Vali",
       "blockedBy": [
         {
           "ref": "#866",
@@ -148,7 +158,23 @@
           "reason": "the emulator tests need the rules"
         }
       ],
-      "blocks": [],
+      "blocks": [
+        {
+          "ref": "#885",
+          "type": "soft",
+          "reason": "the chat needs its Firestore repository to work in the APK"
+        },
+        {
+          "ref": "#886",
+          "type": "soft",
+          "reason": "the chat needs its Firestore repository to work in the APK"
+        },
+        {
+          "ref": "#856",
+          "type": "soft",
+          "reason": "documents the new chat repository"
+        }
+      ],
       "touchedFiles": [
         "app/src/main/java/com/github/aroundteam2026/aroundapp/model/chat/ (ReservationChatRepositoryFirestore, provider)",
         "app/src/androidTest/java/com/github/aroundteam2026/aroundapp/model/ (emulator tests)"
@@ -163,7 +189,7 @@
       "estimateHours": 3,
       "github": 869,
       "assignee": "Vali",
-      "reviewer": null,
+      "reviewer": "Ece",
       "blockedBy": [
         {
           "ref": "#866",
@@ -171,7 +197,18 @@
           "reason": "the schema of chats/{reservationId}"
         }
       ],
-      "blocks": [],
+      "blocks": [
+        {
+          "ref": "#873",
+          "type": "soft",
+          "reason": "the venue's list shows the summary #869's function writes; until it is deployed the list stays empty"
+        },
+        {
+          "ref": "#870",
+          "type": "file · finish",
+          "reason": "both add a function to functions/src/index.ts and the README's functions list; merge one at a time"
+        }
+      ],
       "touchedFiles": [
         "functions/src/ (new file)",
         "functions/src/index.ts",
@@ -189,12 +226,17 @@
       "estimateHours": 2.5,
       "github": 870,
       "assignee": "Alisher",
-      "reviewer": null,
+      "reviewer": "Vali",
       "blockedBy": [
         {
           "ref": "#866",
           "type": "hard",
           "reason": "the schema of chats/{reservationId}"
+        },
+        {
+          "ref": "#869",
+          "type": "file · finish",
+          "reason": "both add a function to functions/src/index.ts and the README's functions list; merge one at a time"
         }
       ],
       "blocks": [],
@@ -215,7 +257,7 @@
       "estimateHours": 3,
       "github": 871,
       "assignee": "Ece",
-      "reviewer": null,
+      "reviewer": "Zaynab",
       "blockedBy": [
         {
           "ref": "#866",
@@ -228,6 +270,11 @@
           "ref": "#872",
           "type": "hard",
           "reason": "the screen shows its state"
+        },
+        {
+          "ref": "#857",
+          "type": "soft",
+          "reason": "documents the new ui/chat ViewModel"
         }
       ],
       "touchedFiles": [
@@ -245,7 +292,7 @@
       "estimateHours": 2.5,
       "github": 872,
       "assignee": "Ferit",
-      "reviewer": null,
+      "reviewer": "Ece",
       "blockedBy": [
         {
           "ref": "#871",
@@ -258,6 +305,36 @@
           "ref": "#874",
           "type": "hard",
           "reason": "the chat screen to open"
+        },
+        {
+          "ref": "#884",
+          "type": "soft",
+          "reason": "checks the reservation chat offline"
+        },
+        {
+          "ref": "#885",
+          "type": "soft",
+          "reason": "the reservation chat is one of the explorer flows"
+        },
+        {
+          "ref": "#857",
+          "type": "soft",
+          "reason": "documents the new reservation chat screen"
+        },
+        {
+          "ref": "#858",
+          "type": "soft",
+          "reason": "documents QuestDetailsScreen (ui/venuepage)"
+        },
+        {
+          "ref": "#859",
+          "type": "soft",
+          "reason": "documents the navigation change in AroundApp.kt"
+        },
+        {
+          "ref": "#738",
+          "type": "file · finish",
+          "reason": "both change AroundApp.kt; merge one at a time"
         }
       ],
       "touchedFiles": [
@@ -304,7 +381,7 @@
       "estimateHours": 4,
       "github": 873,
       "assignee": "Ferit",
-      "reviewer": null,
+      "reviewer": "Jiayi",
       "blockedBy": [
         {
           "ref": "#866",
@@ -315,6 +392,11 @@
           "ref": "#865",
           "type": "decision · start",
           "reason": "the list's frames"
+        },
+        {
+          "ref": "#869",
+          "type": "soft",
+          "reason": "the venue's list shows the summary #869's function writes; until it is deployed the list stays empty"
         }
       ],
       "blocks": [
@@ -322,6 +404,21 @@
           "ref": "#874",
           "type": "hard",
           "reason": "the list to tap"
+        },
+        {
+          "ref": "#884",
+          "type": "soft",
+          "reason": "checks the venue's chat list offline"
+        },
+        {
+          "ref": "#886",
+          "type": "soft",
+          "reason": "the venue's chat list is a venue flow"
+        },
+        {
+          "ref": "#858",
+          "type": "soft",
+          "reason": "documents the dashboard's entry to the chat list"
         }
       ],
       "touchedFiles": [
@@ -339,7 +436,7 @@
       "estimateHours": 2.5,
       "github": 874,
       "assignee": "Ece",
-      "reviewer": null,
+      "reviewer": "Ferit",
       "blockedBy": [
         {
           "ref": "#873",
@@ -352,7 +449,23 @@
           "reason": "the chat screen to open"
         }
       ],
-      "blocks": [],
+      "blocks": [
+        {
+          "ref": "#886",
+          "type": "soft",
+          "reason": "opening a chat from the list is a venue flow"
+        },
+        {
+          "ref": "#859",
+          "type": "soft",
+          "reason": "documents the navigation change in AroundApp.kt"
+        },
+        {
+          "ref": "#738",
+          "type": "file · finish",
+          "reason": "both change AroundApp.kt; merge one at a time"
+        }
+      ],
       "touchedFiles": [
         "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/navigation/AroundApp.kt",
         "app/src/test/java/com/github/aroundteam2026/aroundapp/ui/navigation/"
@@ -390,8 +503,19 @@
       "estimateHours": 2,
       "github": 738,
       "assignee": "Vali",
-      "reviewer": null,
-      "blockedBy": [],
+      "reviewer": "Ferit",
+      "blockedBy": [
+        {
+          "ref": "#872",
+          "type": "file · finish",
+          "reason": "both change AroundApp.kt; merge one at a time"
+        },
+        {
+          "ref": "#874",
+          "type": "file · finish",
+          "reason": "both change AroundApp.kt; merge one at a time"
+        }
+      ],
       "blocks": [],
       "touchedFiles": [
         "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/navigation/AroundApp.kt",
@@ -408,15 +532,26 @@
       "estimateHours": 2,
       "github": 889,
       "assignee": "Ferit",
-      "reviewer": null,
+      "reviewer": "Yiğit",
       "blockedBy": [
         {
           "ref": "decision",
           "type": "decision · start",
           "reason": "scheduled cleanup, a list rule, or both; record the choice in the issue"
+        },
+        {
+          "ref": "#867",
+          "type": "file · finish",
+          "reason": "both change firestore.rules and FirestoreRulesTest; merge one at a time"
         }
       ],
-      "blocks": [],
+      "blocks": [
+        {
+          "ref": "#885",
+          "type": "soft",
+          "reason": "the presence fix changes which explorers are listed"
+        }
+      ],
       "touchedFiles": [
         "firestore.rules",
         "app/src/androidTest/java/com/github/aroundteam2026/aroundapp/model/FirestoreRulesTest.kt",
@@ -434,9 +569,25 @@
       "estimateHours": 3,
       "github": 876,
       "assignee": "Zaynab",
-      "reviewer": null,
+      "reviewer": "Ece",
       "blockedBy": [],
-      "blocks": [],
+      "blocks": [
+        {
+          "ref": "#884",
+          "type": "soft",
+          "reason": "checks the offline Quests tab"
+        },
+        {
+          "ref": "#885",
+          "type": "soft",
+          "reason": "the offline Quests tab is an explorer flow"
+        },
+        {
+          "ref": "#857",
+          "type": "soft",
+          "reason": "documents the Quests tab (ui/quest/list)"
+        }
+      ],
       "touchedFiles": [
         "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/quest/list/",
         "app/src/test/java/com/github/aroundteam2026/aroundapp/ui/quest/list/"
@@ -548,7 +699,7 @@
       "estimateHours": 1,
       "github": 882,
       "assignee": "Alisher",
-      "reviewer": null,
+      "reviewer": "Jiayi",
       "blockedBy": [],
       "blocks": [
         {
@@ -575,9 +726,15 @@
       "estimateHours": 4,
       "github": 883,
       "assignee": "Jiayi",
-      "reviewer": null,
+      "reviewer": "Ferit",
       "blockedBy": [],
-      "blocks": [],
+      "blocks": [
+        {
+          "ref": "#887",
+          "type": "soft",
+          "reason": "the E2E journey passes before the release"
+        }
+      ],
       "touchedFiles": [
         "app/src/androidTest/java/com/github/aroundteam2026/aroundapp/e2e/ (new journey test)"
       ]
@@ -592,8 +749,30 @@
       "github": 884,
       "assignee": "Zaynab",
       "reviewer": null,
-      "blockedBy": [],
-      "blocks": [],
+      "blockedBy": [
+        {
+          "ref": "#876",
+          "type": "soft",
+          "reason": "checks the offline Quests tab"
+        },
+        {
+          "ref": "#872",
+          "type": "soft",
+          "reason": "checks the reservation chat offline"
+        },
+        {
+          "ref": "#873",
+          "type": "soft",
+          "reason": "checks the venue's chat list offline"
+        }
+      ],
+      "blocks": [
+        {
+          "ref": "#887",
+          "type": "soft",
+          "reason": "the offline check is done before the release"
+        }
+      ],
       "touchedFiles": [
         "Issue comment, new issues"
       ],
@@ -609,8 +788,40 @@
       "github": 885,
       "assignee": "Alisher",
       "reviewer": null,
-      "blockedBy": [],
-      "blocks": [],
+      "blockedBy": [
+        {
+          "ref": "#872",
+          "type": "soft",
+          "reason": "the reservation chat is one of the explorer flows"
+        },
+        {
+          "ref": "#868",
+          "type": "soft",
+          "reason": "the chat needs its Firestore repository to work in the APK"
+        },
+        {
+          "ref": "#876",
+          "type": "soft",
+          "reason": "the offline Quests tab is an explorer flow"
+        },
+        {
+          "ref": "#889",
+          "type": "soft",
+          "reason": "the presence fix changes which explorers are listed"
+        },
+        {
+          "ref": "#860",
+          "type": "soft",
+          "reason": "My chats shows the pictures it loads"
+        }
+      ],
+      "blocks": [
+        {
+          "ref": "#887",
+          "type": "hard",
+          "reason": "the final APK follows the explorer bug-bash"
+        }
+      ],
       "touchedFiles": [
         "New issues"
       ],
@@ -626,8 +837,30 @@
       "github": 886,
       "assignee": "Vali",
       "reviewer": null,
-      "blockedBy": [],
-      "blocks": [],
+      "blockedBy": [
+        {
+          "ref": "#873",
+          "type": "soft",
+          "reason": "the venue's chat list is a venue flow"
+        },
+        {
+          "ref": "#874",
+          "type": "soft",
+          "reason": "opening a chat from the list is a venue flow"
+        },
+        {
+          "ref": "#868",
+          "type": "soft",
+          "reason": "the chat needs its Firestore repository to work in the APK"
+        }
+      ],
+      "blocks": [
+        {
+          "ref": "#887",
+          "type": "hard",
+          "reason": "the final APK follows the venue bug-bash"
+        }
+      ],
       "touchedFiles": [
         "New issues"
       ],
@@ -642,12 +875,32 @@
       "estimateHours": 0.5,
       "github": 887,
       "assignee": "Alisher",
-      "reviewer": null,
+      "reviewer": "Ferit",
       "blockedBy": [
         {
           "ref": "all",
           "type": "hard",
           "reason": "everything merged by Dec 10"
+        },
+        {
+          "ref": "#885",
+          "type": "hard",
+          "reason": "the final APK follows the explorer bug-bash"
+        },
+        {
+          "ref": "#886",
+          "type": "hard",
+          "reason": "the final APK follows the venue bug-bash"
+        },
+        {
+          "ref": "#883",
+          "type": "soft",
+          "reason": "the E2E journey passes before the release"
+        },
+        {
+          "ref": "#884",
+          "type": "soft",
+          "reason": "the offline check is done before the release"
         }
       ],
       "blocks": [],
@@ -665,7 +918,7 @@
       "estimateHours": 1,
       "github": 892,
       "assignee": "Jiayi",
-      "reviewer": null,
+      "reviewer": "Yiğit",
       "blockedBy": [],
       "blocks": [],
       "touchedFiles": [
@@ -683,8 +936,24 @@
       "estimateHours": 1.5,
       "github": 856,
       "assignee": "Alisher",
-      "reviewer": null,
-      "blockedBy": [],
+      "reviewer": "Yiğit",
+      "blockedBy": [
+        {
+          "ref": "#866",
+          "type": "soft",
+          "reason": "documents the new model/chat classes"
+        },
+        {
+          "ref": "#868",
+          "type": "soft",
+          "reason": "documents the new chat repository"
+        },
+        {
+          "ref": "#843",
+          "type": "soft",
+          "reason": "documents the changed upload queue code"
+        }
+      ],
       "blocks": [],
       "touchedFiles": [
         "app/src/main/java/com/github/aroundteam2026/aroundapp/model/",
@@ -702,8 +971,29 @@
       "estimateHours": 1.5,
       "github": 857,
       "assignee": "Jiayi",
-      "reviewer": null,
-      "blockedBy": [],
+      "reviewer": "Ferit",
+      "blockedBy": [
+        {
+          "ref": "#871",
+          "type": "soft",
+          "reason": "documents the new ui/chat ViewModel"
+        },
+        {
+          "ref": "#872",
+          "type": "soft",
+          "reason": "documents the new reservation chat screen"
+        },
+        {
+          "ref": "#860",
+          "type": "soft",
+          "reason": "documents MyChatsViewModel's change"
+        },
+        {
+          "ref": "#876",
+          "type": "soft",
+          "reason": "documents the Quests tab (ui/quest/list)"
+        }
+      ],
       "blocks": [],
       "touchedFiles": [
         "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/map, chat, visibility, quest, completion, proof, picture, overview, joinparty, profile"
@@ -719,8 +1009,19 @@
       "estimateHours": 1.5,
       "github": 858,
       "assignee": "Jiayi",
-      "reviewer": null,
-      "blockedBy": [],
+      "reviewer": "Alisher",
+      "blockedBy": [
+        {
+          "ref": "#873",
+          "type": "soft",
+          "reason": "documents the dashboard's entry to the chat list"
+        },
+        {
+          "ref": "#872",
+          "type": "soft",
+          "reason": "documents QuestDetailsScreen (ui/venuepage)"
+        }
+      ],
       "blocks": [],
       "touchedFiles": [
         "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/venue, venuepage, dashboard, review"
@@ -736,8 +1037,24 @@
       "estimateHours": 1.5,
       "github": 859,
       "assignee": "Ece",
-      "reviewer": null,
-      "blockedBy": [],
+      "reviewer": "Jiayi",
+      "blockedBy": [
+        {
+          "ref": "#874",
+          "type": "soft",
+          "reason": "documents the navigation change in AroundApp.kt"
+        },
+        {
+          "ref": "#872",
+          "type": "soft",
+          "reason": "documents the navigation change in AroundApp.kt"
+        },
+        {
+          "ref": "#804",
+          "type": "soft",
+          "reason": "documents the shared buttons and layouts"
+        }
+      ],
       "blocks": [],
       "touchedFiles": [
         "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/navigation, auth, onboarding, notification, theme, ui/*.kt"
@@ -753,9 +1070,15 @@
       "estimateHours": 3,
       "github": 804,
       "assignee": "Alisher",
-      "reviewer": null,
+      "reviewer": "Jiayi",
       "blockedBy": [],
-      "blocks": [],
+      "blocks": [
+        {
+          "ref": "#859",
+          "type": "soft",
+          "reason": "documents the shared buttons and layouts"
+        }
+      ],
       "touchedFiles": [
         "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/theme/AroundButton.kt",
         "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/ScreenLayouts.kt",
@@ -774,9 +1097,20 @@
       "estimateHours": 2,
       "github": 860,
       "assignee": "Zaynab",
-      "reviewer": null,
+      "reviewer": "Vali",
       "blockedBy": [],
-      "blocks": [],
+      "blocks": [
+        {
+          "ref": "#885",
+          "type": "soft",
+          "reason": "My chats shows the pictures it loads"
+        },
+        {
+          "ref": "#857",
+          "type": "soft",
+          "reason": "documents MyChatsViewModel's change"
+        }
+      ],
       "touchedFiles": [
         "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/chat/MyChatsViewModel.kt",
         "app/src/main/java/com/github/aroundteam2026/aroundapp/ui/chat/MyChatsScreen.kt",
@@ -793,7 +1127,7 @@
       "estimateHours": 0.5,
       "github": 861,
       "assignee": "Zaynab",
-      "reviewer": null,
+      "reviewer": "Alisher",
       "blockedBy": [],
       "blocks": [],
       "touchedFiles": [
@@ -810,9 +1144,15 @@
       "estimateHours": 1,
       "github": 843,
       "assignee": "Vali",
-      "reviewer": null,
+      "reviewer": "Yiğit",
       "blockedBy": [],
-      "blocks": [],
+      "blocks": [
+        {
+          "ref": "#856",
+          "type": "soft",
+          "reason": "documents the changed upload queue code"
+        }
+      ],
       "touchedFiles": [
         "app/src/main/java/com/github/aroundteam2026/aroundapp/model/reservation/ProofUploadQueueWorkManager.kt",
         "app/src/test/java/com/github/aroundteam2026/aroundapp/model/reservation/ProofUploadQueueWorkManagerTest.kt"
