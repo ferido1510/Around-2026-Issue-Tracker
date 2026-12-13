@@ -1,0 +1,495 @@
+{
+  "sprint": "S10",
+  "feature": "The practice quest (G5), fixes from the coaches' feedback, and the v0.1.7 release",
+  "note": "Built from the Scrum Board on 13 Dec. The final APK (v0.1.7, #1053) is due Thu 17 Dec, the day before the BOTA. Reviewers aren't picked yet (null). The BOTA pitch (Ece and Yiğit, 3 h each) has no issue, so it isn't a task here. #1044 is already done.",
+  "stories": [
+    {
+      "id": "G5",
+      "title": "Play a practice quest",
+      "github": 803
+    }
+  ],
+  "tasks": [
+    {
+      "key": "T1",
+      "title": "Docs: the tutorial design and the tutorial-flows skill",
+      "type": "Must have",
+      "story": "G5",
+      "storyNote": null,
+      "subId": "G5.1",
+      "estimateHours": 1.0,
+      "github": 789,
+      "assignee": "Ferit",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [
+        {
+          "ref": "#790",
+          "type": "hard",
+          "reason": "the agreed design"
+        }
+      ]
+    },
+    {
+      "key": "T2",
+      "title": "App container: one place for the repositories the screens use",
+      "type": "Must have",
+      "story": "G5",
+      "storyNote": null,
+      "subId": "G5.2",
+      "estimateHours": 6.0,
+      "github": 790,
+      "assignee": "Ferit",
+      "reviewer": null,
+      "blockedBy": [
+        {
+          "ref": "#789",
+          "type": "hard",
+          "reason": "the agreed design"
+        }
+      ],
+      "blocks": [
+        {
+          "ref": "#791",
+          "type": "hard",
+          "reason": "implements its container"
+        },
+        {
+          "ref": "#792",
+          "type": "hard",
+          "reason": "the host provides the container"
+        }
+      ],
+      "notes": "Merge early: it changes the ViewModel factories, so the other screen PRs (#975, #1019) merge cleaner after it."
+    },
+    {
+      "key": "T3",
+      "title": "Sandbox: an in-memory backend for tutorials",
+      "type": "Must have",
+      "story": "G5",
+      "storyNote": null,
+      "subId": "G5.3",
+      "estimateHours": 8.0,
+      "github": 791,
+      "assignee": "Jiayi",
+      "reviewer": null,
+      "blockedBy": [
+        {
+          "ref": "#790",
+          "type": "hard",
+          "reason": "implements its container"
+        }
+      ],
+      "blocks": [
+        {
+          "ref": "#792",
+          "type": "soft",
+          "reason": "codes against SandboxWorld as G5.1 describes it, merges after it"
+        },
+        {
+          "ref": "#793",
+          "type": "hard",
+          "reason": "the flows run in the sandbox"
+        }
+      ]
+    },
+    {
+      "key": "T4",
+      "title": "Tutorial engine: flows, runner, host and overlay",
+      "type": "Must have",
+      "story": "G5",
+      "storyNote": null,
+      "subId": "G5.4",
+      "estimateHours": 8.0,
+      "github": 792,
+      "assignee": "Zaynab",
+      "reviewer": null,
+      "blockedBy": [
+        {
+          "ref": "#790",
+          "type": "hard",
+          "reason": "the host provides the container"
+        },
+        {
+          "ref": "#791",
+          "type": "soft",
+          "reason": "codes against SandboxWorld as G5.1 describes it, merges after it"
+        }
+      ],
+      "blocks": [
+        {
+          "ref": "#793",
+          "type": "hard",
+          "reason": "the flows run on the engine"
+        }
+      ]
+    },
+    {
+      "key": "T5",
+      "title": "First flows: an explorer's and a venue's first quest",
+      "type": "Must have",
+      "story": "G5",
+      "storyNote": null,
+      "subId": "G5.5",
+      "estimateHours": 4.0,
+      "github": 793,
+      "assignee": "Vali",
+      "reviewer": null,
+      "blockedBy": [
+        {
+          "ref": "#791",
+          "type": "hard",
+          "reason": "the flows run in the sandbox"
+        },
+        {
+          "ref": "#792",
+          "type": "hard",
+          "reason": "the flows run on the engine"
+        }
+      ],
+      "blocks": [
+        {
+          "ref": "#794",
+          "type": "hard",
+          "reason": "plays the flows"
+        }
+      ]
+    },
+    {
+      "key": "T6",
+      "title": "Tests that play every tutorial flow, and the docs as built",
+      "type": "Must have",
+      "story": "G5",
+      "storyNote": null,
+      "subId": "G5.6",
+      "estimateHours": 3.0,
+      "github": 794,
+      "assignee": "Vali",
+      "reviewer": null,
+      "blockedBy": [
+        {
+          "ref": "#793",
+          "type": "hard",
+          "reason": "plays the flows"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "key": "T7",
+      "title": "Settle the \"Free until\" chip in the dark explorers list",
+      "type": "Should have",
+      "story": null,
+      "storyNote": "No story: fixes and polish",
+      "subId": null,
+      "estimateHours": 1.0,
+      "github": 815,
+      "assignee": "Vali",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": []
+    },
+    {
+      "key": "T8",
+      "title": "Remove the unused shared UI code",
+      "type": "Should have",
+      "story": null,
+      "storyNote": "No story: fixes and polish",
+      "subId": null,
+      "estimateHours": 1.0,
+      "github": 895,
+      "assignee": "Ferit",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [],
+      "notes": "Its blocker #894 merged on 11 Dec."
+    },
+    {
+      "key": "T9",
+      "title": "Stop refused bookings from using up party-code lookups",
+      "type": "Should have",
+      "story": null,
+      "storyNote": "No story: fixes and polish",
+      "subId": null,
+      "estimateHours": 1.5,
+      "github": 955,
+      "assignee": "Yiğit",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [
+        {
+          "ref": "#1052",
+          "type": "hard",
+          "reason": "its rules may change party-code lookups"
+        }
+      ]
+    },
+    {
+      "key": "T10",
+      "title": "List an address from another town even with five nearby matches",
+      "type": "Should have",
+      "story": null,
+      "storyNote": "No story: fixes and polish",
+      "subId": null,
+      "estimateHours": 1.0,
+      "github": 958,
+      "assignee": "Jiayi",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": []
+    },
+    {
+      "key": "T11",
+      "title": "Make the ✓ on \"Approve\" as large as in Figma",
+      "type": "Should have",
+      "story": null,
+      "storyNote": "No story: fixes and polish",
+      "subId": null,
+      "estimateHours": 1.0,
+      "github": 972,
+      "assignee": "Zaynab",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": []
+    },
+    {
+      "key": "T12",
+      "title": "Let explorers write a bio shown on their card",
+      "type": "Should have",
+      "story": null,
+      "storyNote": "No story: fixes and polish",
+      "subId": null,
+      "estimateHours": 5.0,
+      "github": 975,
+      "assignee": "Yiğit",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [
+        {
+          "ref": "#1052",
+          "type": "hard",
+          "reason": "its rules allow a bio on users/{uid}"
+        }
+      ]
+    },
+    {
+      "key": "T13",
+      "title": "Let a picture picked at setup be removed",
+      "type": "Should have",
+      "story": null,
+      "storyNote": "No story: fixes and polish",
+      "subId": null,
+      "estimateHours": 1.5,
+      "github": 999,
+      "assignee": "Vali",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": []
+    },
+    {
+      "key": "T14",
+      "title": "Match the offline card's backdrop to the Dashboard",
+      "type": "Should have",
+      "story": null,
+      "storyNote": "No story: fixes and polish",
+      "subId": null,
+      "estimateHours": 0.5,
+      "github": 1000,
+      "assignee": "Vali",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": []
+    },
+    {
+      "key": "T15",
+      "title": "Show the other explorer's name once a closed chat is deleted",
+      "type": "Should have",
+      "story": null,
+      "storyNote": "No story: fixes and polish",
+      "subId": null,
+      "estimateHours": 1.5,
+      "github": 1004,
+      "assignee": "Zaynab",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": []
+    },
+    {
+      "key": "T16",
+      "title": "Make FieldError the app's only error line, as ErrorLine",
+      "type": "Should have",
+      "story": null,
+      "storyNote": "No story: fixes and polish",
+      "subId": null,
+      "estimateHours": 1.0,
+      "github": 1009,
+      "assignee": "Ece",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": []
+    },
+    {
+      "key": "T17",
+      "title": "Say that accepting starts a party that needs more people",
+      "type": "Should have",
+      "story": null,
+      "storyNote": "No story: fixes and polish",
+      "subId": null,
+      "estimateHours": 1.0,
+      "github": 1017,
+      "assignee": "Alisher",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": []
+    },
+    {
+      "key": "T18",
+      "title": "Let the quest form show what is missing before Save",
+      "type": "Should have",
+      "story": null,
+      "storyNote": "No story: fixes and polish",
+      "subId": null,
+      "estimateHours": 2.0,
+      "github": 1019,
+      "assignee": "Ece",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": []
+    },
+    {
+      "key": "T19",
+      "title": "Tell the sender when a reservation-chat message that waited is refused",
+      "type": "Should have",
+      "story": null,
+      "storyNote": "No story: fixes and polish",
+      "subId": null,
+      "estimateHours": 2.0,
+      "github": 1036,
+      "assignee": "Alisher",
+      "reviewer": null,
+      "blockedBy": [
+        {
+          "ref": "#1037",
+          "type": "soft",
+          "reason": "the \"Not sent\" frames"
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "key": "T20",
+      "title": "Add the \"Not sent\" message state to the M3 Figma",
+      "type": "Should have",
+      "story": null,
+      "storyNote": "No story: fixes and polish",
+      "subId": null,
+      "estimateHours": 0.5,
+      "github": 1037,
+      "assignee": "Ece",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [
+        {
+          "ref": "#1036",
+          "type": "soft",
+          "reason": "the \"Not sent\" frames"
+        }
+      ]
+    },
+    {
+      "key": "T21",
+      "title": "Keep the nearby sheet grabbable under two banners in landscape",
+      "type": "Should have",
+      "story": null,
+      "storyNote": "No story: fixes and polish",
+      "subId": null,
+      "estimateHours": 1.5,
+      "github": 1038,
+      "assignee": "Alisher",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": []
+    },
+    {
+      "key": "T22",
+      "title": "Give the loading screens the app's background",
+      "type": "Should have",
+      "story": null,
+      "storyNote": "No story: fixes and polish",
+      "subId": null,
+      "estimateHours": 1.0,
+      "github": 1043,
+      "assignee": "Ferit",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": []
+    },
+    {
+      "key": "T23",
+      "title": "Keep the location dot from covering an open quest card",
+      "type": "Should have",
+      "story": null,
+      "storyNote": "No story: fixes and polish",
+      "subId": null,
+      "estimateHours": 3.0,
+      "github": 1044,
+      "assignee": "Alisher",
+      "reviewer": null,
+      "blockedBy": [],
+      "blocks": [],
+      "closedBy": "Alisher"
+    },
+    {
+      "key": "T24",
+      "title": "Deploy Sprint 10's rules to production",
+      "type": "Must have",
+      "story": null,
+      "storyNote": "No story: the release",
+      "subId": null,
+      "estimateHours": 0.5,
+      "github": 1052,
+      "assignee": "Alisher",
+      "reviewer": null,
+      "blockedBy": [
+        {
+          "ref": "#975",
+          "type": "hard",
+          "reason": "its rules allow a bio on users/{uid}"
+        },
+        {
+          "ref": "#955",
+          "type": "hard",
+          "reason": "its rules may change party-code lookups"
+        }
+      ],
+      "blocks": [
+        {
+          "ref": "#1053",
+          "type": "hard",
+          "reason": "production rules match main before the release"
+        }
+      ]
+    },
+    {
+      "key": "T25",
+      "title": "Release the final v0.1.7 APK from main",
+      "type": "Must have",
+      "story": null,
+      "storyNote": "No story: the release",
+      "subId": null,
+      "estimateHours": 0.5,
+      "github": 1053,
+      "assignee": "Alisher",
+      "reviewer": null,
+      "blockedBy": [
+        {
+          "ref": "#1052",
+          "type": "hard",
+          "reason": "production rules match main before the release"
+        }
+      ],
+      "blocks": [],
+      "notes": "Due Thu 17 Dec, after Sprint 10's last merges."
+    }
+  ]
+}

@@ -226,7 +226,10 @@ def convert_assigned(plan: dict):
             groups.setdefault((t.get("storyNote") or "").removeprefix("No story:").strip(), []).append(k)
     used = {r["id"] for r in rows} | {r["id"] for r in stretch_rows}
     for note, keys in groups.items():
-        base = re.sub(r"[^A-Za-z0-9]", "", note.split()[0]).upper()[:6] if note else "OTHER"
+        # (the first word that isn't an article: "the release" is RELEASE)
+        first = next((w for w in note.split() if w.lower() not in ("the", "a", "an")), "") if note else ""
+        word = re.sub(r"[^A-Za-z0-9]", "", first).upper()
+        base = (word if len(word) <= 7 else word[:6]) or "OTHER"
         rid, n = base or "OTHER", 2
         while rid in used:
             rid, n = f"{base}{n}", n + 1

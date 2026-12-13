@@ -1,0 +1,535 @@
+{
+ "rows": [
+  {
+   "id": "G5",
+   "title": "Play a practice quest (story #803)",
+   "prio": "must",
+   "children": [
+    "#789",
+    "#790",
+    "#791",
+    "#792",
+    "#793",
+    "#794"
+   ]
+  },
+  {
+   "id": "FIXES",
+   "title": "Fixes and polish (no story)",
+   "prio": "must",
+   "children": [
+    "#815",
+    "#895",
+    "#955",
+    "#958",
+    "#972",
+    "#975",
+    "#999",
+    "#1000",
+    "#1004",
+    "#1009",
+    "#1017",
+    "#1019",
+    "#1036",
+    "#1037",
+    "#1038",
+    "#1043",
+    "#1044"
+   ]
+  },
+  {
+   "id": "RELEASE",
+   "title": "The release (no story)",
+   "prio": "must",
+   "children": [
+    "#1052",
+    "#1053"
+   ]
+  }
+ ],
+ "tasks": {
+  "#789": {
+   "title": "Docs: the tutorial design and the tutorial-flows skill",
+   "kind": "task",
+   "alias": "G5.1",
+   "prio": "must",
+   "size": "est. 1 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#789 (part of #803)",
+   "existing": null,
+   "files": [],
+   "assignee": "Ferit",
+   "reviewer": null
+  },
+  "#790": {
+   "title": "App container: one place for the repositories the screens use",
+   "kind": "task",
+   "alias": "G5.2",
+   "prio": "must",
+   "size": "est. 6 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#790 (part of #803)",
+   "existing": null,
+   "files": [],
+   "assignee": "Ferit",
+   "reviewer": null,
+   "notes": "Merge early: it changes the ViewModel factories, so the other screen PRs (#975, #1019) merge cleaner after it."
+  },
+  "#791": {
+   "title": "Sandbox: an in-memory backend for tutorials",
+   "kind": "task",
+   "alias": "G5.3",
+   "prio": "must",
+   "size": "est. 8 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#791 (part of #803)",
+   "existing": null,
+   "files": [],
+   "assignee": "Jiayi",
+   "reviewer": null
+  },
+  "#792": {
+   "title": "Tutorial engine: flows, runner, host and overlay",
+   "kind": "task",
+   "alias": "G5.4",
+   "prio": "must",
+   "size": "est. 8 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#792 (part of #803)",
+   "existing": null,
+   "files": [],
+   "assignee": "Zaynab",
+   "reviewer": null
+  },
+  "#793": {
+   "title": "First flows: an explorer's and a venue's first quest",
+   "kind": "task",
+   "alias": "G5.5",
+   "prio": "must",
+   "size": "est. 4 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#793 (part of #803)",
+   "existing": null,
+   "files": [],
+   "assignee": "Vali",
+   "reviewer": null
+  },
+  "#794": {
+   "title": "Tests that play every tutorial flow, and the docs as built",
+   "kind": "task",
+   "alias": "G5.6",
+   "prio": "must",
+   "size": "est. 3 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#794 (part of #803)",
+   "existing": null,
+   "files": [],
+   "assignee": "Vali",
+   "reviewer": null
+  },
+  "#815": {
+   "title": "Settle the \"Free until\" chip in the dark explorers list",
+   "kind": "task",
+   "alias": null,
+   "prio": "should",
+   "size": "est. 1 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#815",
+   "existing": null,
+   "files": [],
+   "assignee": "Vali",
+   "reviewer": null
+  },
+  "#895": {
+   "title": "Remove the unused shared UI code",
+   "kind": "task",
+   "alias": null,
+   "prio": "should",
+   "size": "est. 1 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#895",
+   "existing": null,
+   "files": [],
+   "assignee": "Ferit",
+   "reviewer": null,
+   "notes": "Its blocker #894 merged on 11 Dec."
+  },
+  "#955": {
+   "title": "Stop refused bookings from using up party-code lookups",
+   "kind": "task",
+   "alias": null,
+   "prio": "should",
+   "size": "est. 1.5 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#955",
+   "existing": null,
+   "files": [],
+   "assignee": "Yiğit",
+   "reviewer": null
+  },
+  "#958": {
+   "title": "List an address from another town even with five nearby matches",
+   "kind": "task",
+   "alias": null,
+   "prio": "should",
+   "size": "est. 1 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#958",
+   "existing": null,
+   "files": [],
+   "assignee": "Jiayi",
+   "reviewer": null
+  },
+  "#972": {
+   "title": "Make the ✓ on \"Approve\" as large as in Figma",
+   "kind": "task",
+   "alias": null,
+   "prio": "should",
+   "size": "est. 1 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#972",
+   "existing": null,
+   "files": [],
+   "assignee": "Zaynab",
+   "reviewer": null
+  },
+  "#975": {
+   "title": "Let explorers write a bio shown on their card",
+   "kind": "task",
+   "alias": null,
+   "prio": "should",
+   "size": "est. 5 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#975",
+   "existing": null,
+   "files": [],
+   "assignee": "Yiğit",
+   "reviewer": null
+  },
+  "#999": {
+   "title": "Let a picture picked at setup be removed",
+   "kind": "task",
+   "alias": null,
+   "prio": "should",
+   "size": "est. 1.5 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#999",
+   "existing": null,
+   "files": [],
+   "assignee": "Vali",
+   "reviewer": null
+  },
+  "#1000": {
+   "title": "Match the offline card's backdrop to the Dashboard",
+   "kind": "task",
+   "alias": null,
+   "prio": "should",
+   "size": "est. 0.5 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#1000",
+   "existing": null,
+   "files": [],
+   "assignee": "Vali",
+   "reviewer": null
+  },
+  "#1004": {
+   "title": "Show the other explorer's name once a closed chat is deleted",
+   "kind": "task",
+   "alias": null,
+   "prio": "should",
+   "size": "est. 1.5 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#1004",
+   "existing": null,
+   "files": [],
+   "assignee": "Zaynab",
+   "reviewer": null
+  },
+  "#1009": {
+   "title": "Make FieldError the app's only error line, as ErrorLine",
+   "kind": "task",
+   "alias": null,
+   "prio": "should",
+   "size": "est. 1 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#1009",
+   "existing": null,
+   "files": [],
+   "assignee": "Ece",
+   "reviewer": null
+  },
+  "#1017": {
+   "title": "Say that accepting starts a party that needs more people",
+   "kind": "task",
+   "alias": null,
+   "prio": "should",
+   "size": "est. 1 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#1017",
+   "existing": null,
+   "files": [],
+   "assignee": "Alisher",
+   "reviewer": null
+  },
+  "#1019": {
+   "title": "Let the quest form show what is missing before Save",
+   "kind": "task",
+   "alias": null,
+   "prio": "should",
+   "size": "est. 2 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#1019",
+   "existing": null,
+   "files": [],
+   "assignee": "Ece",
+   "reviewer": null
+  },
+  "#1036": {
+   "title": "Tell the sender when a reservation-chat message that waited is refused",
+   "kind": "task",
+   "alias": null,
+   "prio": "should",
+   "size": "est. 2 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#1036",
+   "existing": null,
+   "files": [],
+   "assignee": "Alisher",
+   "reviewer": null
+  },
+  "#1037": {
+   "title": "Add the \"Not sent\" message state to the M3 Figma",
+   "kind": "task",
+   "alias": null,
+   "prio": "should",
+   "size": "est. 0.5 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#1037",
+   "existing": null,
+   "files": [],
+   "assignee": "Ece",
+   "reviewer": null
+  },
+  "#1038": {
+   "title": "Keep the nearby sheet grabbable under two banners in landscape",
+   "kind": "task",
+   "alias": null,
+   "prio": "should",
+   "size": "est. 1.5 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#1038",
+   "existing": null,
+   "files": [],
+   "assignee": "Alisher",
+   "reviewer": null
+  },
+  "#1043": {
+   "title": "Give the loading screens the app's background",
+   "kind": "task",
+   "alias": null,
+   "prio": "should",
+   "size": "est. 1 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#1043",
+   "existing": null,
+   "files": [],
+   "assignee": "Ferit",
+   "reviewer": null
+  },
+  "#1044": {
+   "title": "Keep the location dot from covering an open quest card",
+   "kind": "task",
+   "alias": null,
+   "prio": "should",
+   "size": "est. 3 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#1044",
+   "existing": null,
+   "files": [],
+   "assignee": "Alisher",
+   "reviewer": null,
+   "closedBy": "Alisher"
+  },
+  "#1052": {
+   "title": "Deploy Sprint 10's rules to production",
+   "kind": "task",
+   "alias": null,
+   "prio": "must",
+   "size": "est. 0.5 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#1052",
+   "existing": null,
+   "files": [],
+   "assignee": "Alisher",
+   "reviewer": null
+  },
+  "#1053": {
+   "title": "Release the final v0.1.7 APK from main",
+   "kind": "task",
+   "alias": null,
+   "prio": "must",
+   "size": "est. 0.5 h",
+   "window": [
+    null,
+    null
+   ],
+   "github": "#1053",
+   "existing": null,
+   "files": [],
+   "assignee": "Alisher",
+   "reviewer": null,
+   "notes": "Due Thu 17 Dec, after Sprint 10's last merges."
+  }
+ },
+ "edges": [
+  {
+   "from": "#789",
+   "to": "#790",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "the agreed design"
+  },
+  {
+   "from": "#790",
+   "to": "#791",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "implements its container"
+  },
+  {
+   "from": "#790",
+   "to": "#792",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "the host provides the container"
+  },
+  {
+   "from": "#791",
+   "to": "#792",
+   "kind": "soft",
+   "blocks": "finish",
+   "reason": "codes against SandboxWorld as G5.1 describes it, merges after it"
+  },
+  {
+   "from": "#791",
+   "to": "#793",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "the flows run in the sandbox"
+  },
+  {
+   "from": "#792",
+   "to": "#793",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "the flows run on the engine"
+  },
+  {
+   "from": "#793",
+   "to": "#794",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "plays the flows"
+  },
+  {
+   "from": "#955",
+   "to": "#1052",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "its rules may change party-code lookups"
+  },
+  {
+   "from": "#975",
+   "to": "#1052",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "its rules allow a bio on users/{uid}"
+  },
+  {
+   "from": "#1037",
+   "to": "#1036",
+   "kind": "soft",
+   "blocks": "finish",
+   "reason": "the \"Not sent\" frames"
+  },
+  {
+   "from": "#1052",
+   "to": "#1053",
+   "kind": "hard",
+   "blocks": "start",
+   "reason": "production rules match main before the release"
+  }
+ ]
+}
