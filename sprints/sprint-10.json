@@ -62,7 +62,7 @@
    "existing": null,
    "files": [],
    "assignee": "Ferit",
-   "reviewer": null
+   "reviewer": "Yiğit"
   },
   "#790": {
    "title": "App container: one place for the repositories the screens use",
@@ -78,7 +78,7 @@
    "existing": null,
    "files": [],
    "assignee": "Ferit",
-   "reviewer": null,
+   "reviewer": "Alisher",
    "notes": "Merge early: it changes the ViewModel factories, so the other screen PRs (#975, #1019) merge cleaner after it."
   },
   "#791": {
@@ -95,7 +95,7 @@
    "existing": null,
    "files": [],
    "assignee": "Jiayi",
-   "reviewer": null
+   "reviewer": "Yiğit"
   },
   "#792": {
    "title": "Tutorial engine: flows, runner, host and overlay",
@@ -111,7 +111,7 @@
    "existing": null,
    "files": [],
    "assignee": "Zaynab",
-   "reviewer": null
+   "reviewer": "Ece"
   },
   "#793": {
    "title": "First flows: an explorer's and a venue's first quest",
@@ -127,7 +127,7 @@
    "existing": null,
    "files": [],
    "assignee": "Vali",
-   "reviewer": null
+   "reviewer": "Ece"
   },
   "#794": {
    "title": "Tests that play every tutorial flow, and the docs as built",
@@ -143,7 +143,7 @@
    "existing": null,
    "files": [],
    "assignee": "Vali",
-   "reviewer": null
+   "reviewer": "Alisher"
   },
   "#815": {
    "title": "Settle the \"Free until\" chip in the dark explorers list",
@@ -159,7 +159,7 @@
    "existing": null,
    "files": [],
    "assignee": "Vali",
-   "reviewer": null
+   "reviewer": "Ferit"
   },
   "#895": {
    "title": "Remove the unused shared UI code",
@@ -175,7 +175,7 @@
    "existing": null,
    "files": [],
    "assignee": "Ferit",
-   "reviewer": null,
+   "reviewer": "Alisher",
    "notes": "Its blocker #894 merged on 11 Dec."
   },
   "#955": {
@@ -192,7 +192,7 @@
    "existing": null,
    "files": [],
    "assignee": "Yiğit",
-   "reviewer": null
+   "reviewer": "Vali"
   },
   "#958": {
    "title": "List an address from another town even with five nearby matches",
@@ -208,7 +208,7 @@
    "existing": null,
    "files": [],
    "assignee": "Jiayi",
-   "reviewer": null
+   "reviewer": "Yiğit"
   },
   "#972": {
    "title": "Make the ✓ on \"Approve\" as large as in Figma",
@@ -224,7 +224,7 @@
    "existing": null,
    "files": [],
    "assignee": "Zaynab",
-   "reviewer": null
+   "reviewer": "Jiayi"
   },
   "#975": {
    "title": "Let explorers write a bio shown on their card",
@@ -240,7 +240,7 @@
    "existing": null,
    "files": [],
    "assignee": "Yiğit",
-   "reviewer": null
+   "reviewer": "Ferit"
   },
   "#999": {
    "title": "Let a picture picked at setup be removed",
@@ -256,7 +256,7 @@
    "existing": null,
    "files": [],
    "assignee": "Vali",
-   "reviewer": null
+   "reviewer": "Zaynab"
   },
   "#1000": {
    "title": "Match the offline card's backdrop to the Dashboard",
@@ -272,7 +272,7 @@
    "existing": null,
    "files": [],
    "assignee": "Vali",
-   "reviewer": null
+   "reviewer": "Zaynab"
   },
   "#1004": {
    "title": "Show the other explorer's name once a closed chat is deleted",
@@ -288,7 +288,7 @@
    "existing": null,
    "files": [],
    "assignee": "Zaynab",
-   "reviewer": null
+   "reviewer": "Vali"
   },
   "#1009": {
    "title": "Make FieldError the app's only error line, as ErrorLine",
@@ -304,7 +304,7 @@
    "existing": null,
    "files": [],
    "assignee": "Ece",
-   "reviewer": null
+   "reviewer": "Ferit"
   },
   "#1017": {
    "title": "Say that accepting starts a party that needs more people",
@@ -320,7 +320,7 @@
    "existing": null,
    "files": [],
    "assignee": "Alisher",
-   "reviewer": null
+   "reviewer": "Yiğit"
   },
   "#1019": {
    "title": "Let the quest form show what is missing before Save",
@@ -336,7 +336,7 @@
    "existing": null,
    "files": [],
    "assignee": "Ece",
-   "reviewer": null
+   "reviewer": "Jiayi"
   },
   "#1036": {
    "title": "Tell the sender when a reservation-chat message that waited is refused",
@@ -352,7 +352,7 @@
    "existing": null,
    "files": [],
    "assignee": "Alisher",
-   "reviewer": null
+   "reviewer": "Ece"
   },
   "#1037": {
    "title": "Add the \"Not sent\" message state to the M3 Figma",
@@ -384,7 +384,7 @@
    "existing": null,
    "files": [],
    "assignee": "Alisher",
-   "reviewer": null
+   "reviewer": "Ece"
   },
   "#1043": {
    "title": "Give the loading screens the app's background",
@@ -400,7 +400,7 @@
    "existing": null,
    "files": [],
    "assignee": "Ferit",
-   "reviewer": null
+   "reviewer": "Jiayi"
   },
   "#1044": {
    "title": "Keep the location dot from covering an open quest card",
@@ -433,7 +433,7 @@
    "existing": null,
    "files": [],
    "assignee": "Alisher",
-   "reviewer": null
+   "reviewer": "Zaynab"
   },
   "#1053": {
    "title": "Release the final v0.1.7 APK from main",
@@ -449,7 +449,7 @@
    "existing": null,
    "files": [],
    "assignee": "Alisher",
-   "reviewer": null,
+   "reviewer": "Vali",
    "notes": "Due Thu 17 Dec, after Sprint 10's last merges."
   }
  },

@@ -1,7 +1,7 @@
 {
   "sprint": "S10",
   "feature": "The practice quest (G5), fixes from the coaches' feedback, and the v0.1.7 release",
-  "note": "Built from the Scrum Board on 13 Dec. The final APK (v0.1.7, #1053) is due Thu 17 Dec, the day before the BOTA. Reviewers aren't picked yet (null). The BOTA pitch (Ece and Yiğit, 3 h each) has no issue, so it isn't a task here. #1044 is already done.",
+  "note": "Built from the Scrum Board on 13 Dec. The final APK (v0.1.7, #1053) is due Thu 17 Dec, the day before the BOTA. Reviewers aren't picked yet (null). The BOTA pitch (Ece and Yiğit, 3 h each) has no issue, so it isn't a task here. #1044 is already done. On 13 Dec the tracker picked the reviewers by workload (not the Figma task #1037 or the closed #1044).",
   "stories": [
     {
       "id": "G5",
@@ -20,7 +20,7 @@
       "estimateHours": 1.0,
       "github": 789,
       "assignee": "Ferit",
-      "reviewer": null,
+      "reviewer": "Yiğit",
       "blockedBy": [],
       "blocks": [
         {
@@ -40,7 +40,7 @@
       "estimateHours": 6.0,
       "github": 790,
       "assignee": "Ferit",
-      "reviewer": null,
+      "reviewer": "Alisher",
       "blockedBy": [
         {
           "ref": "#789",
@@ -72,7 +72,7 @@
       "estimateHours": 8.0,
       "github": 791,
       "assignee": "Jiayi",
-      "reviewer": null,
+      "reviewer": "Yiğit",
       "blockedBy": [
         {
           "ref": "#790",
@@ -103,7 +103,7 @@
       "estimateHours": 8.0,
       "github": 792,
       "assignee": "Zaynab",
-      "reviewer": null,
+      "reviewer": "Ece",
       "blockedBy": [
         {
           "ref": "#790",
@@ -134,7 +134,7 @@
       "estimateHours": 4.0,
       "github": 793,
       "assignee": "Vali",
-      "reviewer": null,
+      "reviewer": "Ece",
       "blockedBy": [
         {
           "ref": "#791",
@@ -165,7 +165,7 @@
       "estimateHours": 3.0,
       "github": 794,
       "assignee": "Vali",
-      "reviewer": null,
+      "reviewer": "Alisher",
       "blockedBy": [
         {
           "ref": "#793",
@@ -185,7 +185,7 @@
       "estimateHours": 1.0,
       "github": 815,
       "assignee": "Vali",
-      "reviewer": null,
+      "reviewer": "Ferit",
       "blockedBy": [],
       "blocks": []
     },
@@ -199,7 +199,7 @@
       "estimateHours": 1.0,
       "github": 895,
       "assignee": "Ferit",
-      "reviewer": null,
+      "reviewer": "Alisher",
       "blockedBy": [],
       "blocks": [],
       "notes": "Its blocker #894 merged on 11 Dec."
@@ -214,7 +214,7 @@
       "estimateHours": 1.5,
       "github": 955,
       "assignee": "Yiğit",
-      "reviewer": null,
+      "reviewer": "Vali",
       "blockedBy": [],
       "blocks": [
         {
@@ -234,7 +234,7 @@
       "estimateHours": 1.0,
       "github": 958,
       "assignee": "Jiayi",
-      "reviewer": null,
+      "reviewer": "Yiğit",
       "blockedBy": [],
       "blocks": []
     },
@@ -248,7 +248,7 @@
       "estimateHours": 1.0,
       "github": 972,
       "assignee": "Zaynab",
-      "reviewer": null,
+      "reviewer": "Jiayi",
       "blockedBy": [],
       "blocks": []
     },
@@ -262,7 +262,7 @@
       "estimateHours": 5.0,
       "github": 975,
       "assignee": "Yiğit",
-      "reviewer": null,
+      "reviewer": "Ferit",
       "blockedBy": [],
       "blocks": [
         {
@@ -282,7 +282,7 @@
       "estimateHours": 1.5,
       "github": 999,
       "assignee": "Vali",
-      "reviewer": null,
+      "reviewer": "Zaynab",
       "blockedBy": [],
       "blocks": []
     },
@@ -296,7 +296,7 @@
       "estimateHours": 0.5,
       "github": 1000,
       "assignee": "Vali",
-      "reviewer": null,
+      "reviewer": "Zaynab",
       "blockedBy": [],
       "blocks": []
     },
@@ -310,7 +310,7 @@
       "estimateHours": 1.5,
       "github": 1004,
       "assignee": "Zaynab",
-      "reviewer": null,
+      "reviewer": "Vali",
       "blockedBy": [],
       "blocks": []
     },
@@ -324,7 +324,7 @@
       "estimateHours": 1.0,
       "github": 1009,
       "assignee": "Ece",
-      "reviewer": null,
+      "reviewer": "Ferit",
       "blockedBy": [],
       "blocks": []
     },
@@ -338,7 +338,7 @@
       "estimateHours": 1.0,
       "github": 1017,
       "assignee": "Alisher",
-      "reviewer": null,
+      "reviewer": "Yiğit",
       "blockedBy": [],
       "blocks": []
     },
@@ -352,7 +352,7 @@
       "estimateHours": 2.0,
       "github": 1019,
       "assignee": "Ece",
-      "reviewer": null,
+      "reviewer": "Jiayi",
       "blockedBy": [],
       "blocks": []
     },
@@ -366,7 +366,7 @@
       "estimateHours": 2.0,
       "github": 1036,
       "assignee": "Alisher",
-      "reviewer": null,
+      "reviewer": "Ece",
       "blockedBy": [
         {
           "ref": "#1037",
@@ -406,7 +406,7 @@
       "estimateHours": 1.5,
       "github": 1038,
       "assignee": "Alisher",
-      "reviewer": null,
+      "reviewer": "Ece",
       "blockedBy": [],
       "blocks": []
     },
@@ -420,7 +420,7 @@
       "estimateHours": 1.0,
       "github": 1043,
       "assignee": "Ferit",
-      "reviewer": null,
+      "reviewer": "Jiayi",
       "blockedBy": [],
       "blocks": []
     },
@@ -449,7 +449,7 @@
       "estimateHours": 0.5,
       "github": 1052,
       "assignee": "Alisher",
-      "reviewer": null,
+      "reviewer": "Zaynab",
       "blockedBy": [
         {
           "ref": "#975",
@@ -480,7 +480,7 @@
       "estimateHours": 0.5,
       "github": 1053,
       "assignee": "Alisher",
-      "reviewer": null,
+      "reviewer": "Vali",
       "blockedBy": [
         {
           "ref": "#1052",
